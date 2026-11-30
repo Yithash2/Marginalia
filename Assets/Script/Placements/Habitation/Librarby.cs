@@ -6,6 +6,8 @@ public class Librarby : Building
     [SerializeField] private int pigmentNeed = 8;
     
     [SerializeField] private float timeNeed = 20;
+    
+    [SerializeField] private float amountGiven = 0.05f;
     private void Awake()
     {
         RessourcesNeeded = new Resource(constructorNeed, inkNeed, pigmentNeed);
@@ -16,6 +18,6 @@ public class Librarby : Building
 
     public override void Ability()
     {
-        
+        GameManager.Instance.AddToAvancement(amountGiven * Time.deltaTime);
     }
 }

@@ -17,7 +17,7 @@ namespace Placements
 
          private void Awake()
          {
-             size = WorldToGridIndex(new Vector3(Bound2.x,0,Bound2.y));
+             size = WorldToGridIndex(new Vector2(Bound2.x,Bound2.y));
              _grid = new Node[size.x,size.y];
              for(int h = 0; h<size.x; h++)
              for(int w = 0; w<size.y; w++)
@@ -38,14 +38,13 @@ namespace Placements
          public bool ValidObjectDirectPlacement(Building obj)
          {
              
-             var min = obj.Collider.bounds.min;
-             var max = obj.Collider.bounds.max;
+             var min = obj.collider.bounds.min;
+             var max = obj.collider.bounds.max;
 
              var minIndex = WorldToGridIndex(min, true);
-             var maxIndex = WorldToGridIndex(new Vector3(
+             var maxIndex = WorldToGridIndex(new Vector2(
                  max.x - 1f * SnapAmount,
-                 max.y,
-                 max.z - 1f * SnapAmount
+                 max.y - 1f * SnapAmount
              ), true);
              
              
@@ -67,10 +66,10 @@ namespace Placements
              return centerOfFirst + new Vector2(i, j) * SnapAmount;
          }
 
-         public Vector2Int WorldToGridIndex(Vector3 worldPos, bool correct = false)
+         public Vector2Int WorldToGridIndex(Vector2 worldPos, bool correct = false)
          {
              int i = Mathf.Abs(Mathf.FloorToInt((worldPos.x - Bound1.x) / SnapAmount));
-             int j = Mathf.Abs(Mathf.FloorToInt((worldPos.z - Bound1.y) / SnapAmount));
+             int j = Mathf.Abs(Mathf.FloorToInt((worldPos.y - Bound1.y) / SnapAmount));
 
              if (correct)
              {
@@ -81,11 +80,29 @@ namespace Placements
              return new Vector2Int(i, j);
          }
          
-         private bool InBound(Vector3 position)
+         private bool InBound(Vector2 position)
          {
-             return Bound1.x < position.x && Bound2.x > position.x && Bound1.y < position.z && Bound2.y > position.z;
+             return Bound1.x < position.x && Bound2.x > position.x && Bound1.y < position.y && Bound2.y > position.y;
          }
-         
+
+         private void OnValidate()
+         {
+             var rd = GetComponent<SpriteRenderer>();
+             Bound1 = rd.bounds.min;
+             Bound2 = rd.bounds.max;
+             
+             size = WorldToGridIndex(new Vector2(Bound2.x,Bound2.y));
+         }
+
+         private void OnDrawGizmos()
+         {
+             Gizmos.color = Color.blue;
+             for(int i = 0; i < size.x; i++)
+             for (int j = 0; j < size.y; j++)
+             {
+                 Gizmos.DrawWireCube(GridToWorld(i,j), new Vector3(SnapAmount,SnapAmount,0));
+             }
+         }
      }   
 }
 

@@ -19,8 +19,6 @@ using Vector3 = UnityEngine.Vector3;
         public Vector2 MousePos => _inputActions.actions["MousePos"].ReadValue<Vector2>();
         public LayerMask layerGrid;
         public bool Clicked { get; private set; }
-        public bool RightClicked { get; private set; }
-        
 
         public Building CurrentObjectInHand;
 
@@ -28,7 +26,6 @@ using Vector3 = UnityEngine.Vector3;
         {
             _inputActions.actions["MouseClick"].started += context => Clicked = true;
             _inputActions.actions["MouseClick"].canceled += context => Clicked = false;
-            _inputActions.actions["MouseClock"].started += context => RightClicked = true;
         }
         
         private void OnDisable()
@@ -37,7 +34,6 @@ using Vector3 = UnityEngine.Vector3;
             {
                 _inputActions.actions["MouseClick"].started -= context => Clicked = true;
                 _inputActions.actions["MouseClick"].canceled -= context => Clicked = false;
-                _inputActions.actions["MouseClock"].started += context => RightClicked = true;
             }
         }
         
@@ -47,14 +43,14 @@ using Vector3 = UnityEngine.Vector3;
         private void FixedUpdate()
         {
             if (CurrentObjectInHand == null) return;
+
+            var center = Camera.main.ScreenToWorldPoint(MousePos);
             
-            Ray ray = Camera.main.ScreenPointToRay(MousePos);
-                
-            if(Physics.Raycast(ray, out var hit, 3000, layerGrid.value))
+            if(Physics2D.OverlapPoint(center, layerGrid.value))
             {
-                var indexs = grid.WorldToGridIndex(hit.point);
+                var indexs = grid.WorldToGridIndex(center);
                 var gridCoord = grid.GridToWorld(indexs.x, indexs.y);
-                CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, 12f, gridCoord.y);
+                CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
                 bool b = grid.ValidObjectDirectPlacement(CurrentObjectInHand); 
                 
                 if (!b)
@@ -66,9 +62,10 @@ using Vector3 = UnityEngine.Vector3;
                 {
                     CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
 
-                    if (Clicked)
+                    if (Clicked && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
                     {
                         CurrentObjectInHand.Place();
+                        GameManager.Instance.AddBuilding(CurrentObjectInHand);
                         CurrentObjectInHand = null;
                     } 
                 }

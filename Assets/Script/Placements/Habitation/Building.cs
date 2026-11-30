@@ -16,9 +16,10 @@ public abstract class Building : MonoBehaviour
         get;
         protected set;
     }
+    
     public int PlacesDisponible{
         get;
-        protected set;
+        set;
     }
 
     public bool Placed{
@@ -29,10 +30,8 @@ public abstract class Building : MonoBehaviour
         get;
         protected set;
     }
-    public BoxCollider2D Collider{
-        get;
-        protected set;
-    }
+
+    public BoxCollider2D collider;
     
     public float TimeToConstruct{
         get;
@@ -52,19 +51,15 @@ public abstract class Building : MonoBehaviour
         if (hasBeenPlaced)
             Placed = true;
     }
-
-    private float timeCounter;
+    
     private void Update()
     {
-        timeCounter += Time.deltaTime;
+        Ability();
+    }
 
-        if (timeCounter >= 1)
-        {
-            if(HasAnAbility)
-                Ability();
-
-            timeCounter = 0;
-        }
+    private void OnValidate()
+    {
+        collider = GetComponent<BoxCollider2D>();
     }
 }
 
