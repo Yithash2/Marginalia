@@ -12,7 +12,7 @@ namespace Placements
         private void Awake()
         {
             RessourcesNeeded = new Resource(constructorNeed, inkNeed, pigmentNeed);
-            NumberOfPlacesMax = 2;
+            NumberOfMaxPlaces = 2;
             type = BuildingType.Sleep;
             TimeToConstruct = timeNeed;
         }

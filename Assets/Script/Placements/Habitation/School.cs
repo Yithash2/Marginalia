@@ -11,7 +11,7 @@ public class School : Building
     private void Awake()
     {
         RessourcesNeeded = new Resource(constructorNeed, inkNeed, pigmentNeed);
-        NumberOfPlacesMax = 2;
+        NumberOfMaxPlaces = 2;
         type = BuildingType.Learn;
         TimeToConstruct = timeNeed;
     }

@@ -1,6 +1,8 @@
 ﻿using System;
 using UnityEngine;
 using System.Collections.Generic;
+using JetBrains.Annotations;
+using Script.Banks;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,6 +13,8 @@ public class GameManager : MonoBehaviour
 
     public float Avancement { get; private set; }
 
+    public Bank TheAmazingDrolleryBank;
+    public DrolleryStat GlobalStatistics;
     private void Awake()
     {
         if (Instance != this && Instance !=  null)
@@ -71,5 +75,25 @@ public class GameManager : MonoBehaviour
         {
             Avancement -= value;
         }
+    }
+
+    [CanBeNull]
+    public Building TryFindClosestBuilding(Vector3 position, Building.BuildingType type)
+    {
+        Building closest = null;
+        float distance = -1;
+        foreach (var build in _buildingPlaces)
+        {
+            if (build.type == type)
+            {
+                if ((Vector2.Distance(position, build.transform.position) < distance || distance < 0) && build.CanGetIn())
+                {
+                    distance = Vector2.Distance(position, build.transform.position);
+                    closest = build;
+                }
+            }
+        }
+
+        return closest;
     }
 }

@@ -11,11 +11,12 @@ public abstract class Building : MonoBehaviour
         get;
         protected set;
     }
-    
-    public int NumberOfPlacesMax{
+
+    public int NumberOfMaxPlaces
+    {
         get;
         protected set;
-    }
+    } = -1;
     
     public int PlacesDisponible{
         get;
@@ -60,6 +61,11 @@ public abstract class Building : MonoBehaviour
     private void OnValidate()
     {
         collider = GetComponent<BoxCollider2D>();
+    }
+
+    public bool CanGetIn()
+    {
+        return NumberOfMaxPlaces < 0 || PlacesDisponible < NumberOfMaxPlaces;
     }
 }
 
