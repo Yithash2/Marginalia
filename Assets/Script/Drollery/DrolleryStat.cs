@@ -14,5 +14,4 @@ public class DrolleryStat : ScriptableObject
 
     public float avancementLossPerSecondTired = 0.02f;
     public float avancementLossPerUnnaturalDeath = 2f;
-    public float avancementLossPerNaturalDeath = 0;
 }

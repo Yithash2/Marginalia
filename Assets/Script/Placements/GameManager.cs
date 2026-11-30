@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using Script.Banks;
+using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class GameManager : MonoBehaviour
     private List<Building> _buildingPlaces;
     public int NumberOfGarden { get; private set; }
 
+    private List<Drollery> _drolleries;
+    [SerializeField] private GameObject _drolleryPrefab;
     public float Avancement { get; private set; }
 
     public Bank TheAmazingDrolleryBank;
@@ -24,6 +27,7 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         _buildingPlaces = new List<Building>();
+        _drolleries = new List<Drollery>();
     }
 
     public bool CanAddBuilding(Building build)
@@ -95,5 +99,58 @@ public class GameManager : MonoBehaviour
         }
 
         return closest;
+    }
+
+    public void MakeEveryDrolleryTired()
+    {
+        foreach (var drollery in _drolleries)
+        {
+            drollery.isTired = true;
+            drollery.currentEnergy = 0;
+        }
+    }
+
+    public void MakeMostOrAllDrolleryEat()
+    {
+        if (RessourceManager.Instance.Letters == 0) {
+            //TODO : You Lose
+            return;
+        }
+        
+        if (RessourceManager.Instance.Letters < _drolleries.Count) {
+            var difference = _drolleries.Count - RessourceManager.Instance.Letters;
+            var copy = new List<Drollery>(_drolleries);
+            for (int i = 0; i < difference; i++) {
+                var rdmIndex = Random.Range(0, copy.Count);
+                copy[rdmIndex].Die(true);
+            }
+        }
+    }
+
+    public void AgeAllDrolleries()
+    {
+        foreach (var drollery in _drolleries)
+        {
+            drollery.Age();
+        }
+    }
+    public void SpawnNewDrollery()
+    {
+        var rdmH = Random.Range(0.2f, 0.8f);
+        var rdmV = Random.Range(0.2f, 0.8f);
+
+        var pos = Camera.main.ViewportToWorldPoint(new Vector3(rdmH, rdmV));
+        pos.z = 0;
+        Instantiate(_drolleryPrefab, pos, Quaternion.identity);
+    }
+
+    public void AddDrollery(Drollery drollery)
+    {
+        _drolleries.Add(drollery);
+    }
+
+    public void RemoveDrollery(Drollery drollery)
+    {
+        _drolleries.Remove(drollery);
     }
 }

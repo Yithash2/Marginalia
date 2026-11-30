@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b43b58c855df4d83bbe73f9960747ffa, type: 3}
+  m_Name: Bank
+  m_EditorClassIdentifier: Assembly-CSharp::Script.Banks.Bank
+  SoundBank:
+  - {fileID: 11400000, guid: 9625b3b0171cfc54a92c52b42202f187, type: 2}
+  - {fileID: 11400000, guid: 835fe30255609d94eabcbb068902f2e3, type: 2}
+  - {fileID: 11400000, guid: 94d75e81876ba734e85f486f3edee3e7, type: 2}
+  - {fileID: 11400000, guid: f424a2fc8c8640f43bd95c1beed5b3ed, type: 2}
+  - {fileID: 11400000, guid: c2a8de7fceb764042845d7d1f114fd57, type: 2}
+  SpeciesBank:
+  - {fileID: 11400000, guid: 7d1ceef139557de418c01ca04a7f6720, type: 2}
+  - {fileID: 11400000, guid: e00863003e941a6429fc3f217b6c5ed5, type: 2}
+  - {fileID: 11400000, guid: ebb861ab501becd46b467f9d39386a9d, type: 2}
+  - {fileID: 11400000, guid: 31bcc731663e3794894e748d38aaeb11, type: 2}
+  - {fileID: 11400000, guid: 5483e8f8f987b9147892e19c63badf77, type: 2}
+  - {fileID: 11400000, guid: da958e09041ae2a47a848a0c6a3b3d47, type: 2}
+  - {fileID: 11400000, guid: 7ee4b29a534e4434581fde235ba57c04, type: 2}
+  - {fileID: 11400000, guid: 72c740e2be67a4e48a984384e758a8f2, type: 2}
+  NameBank:
+  - Gustave
+  - Justifien
