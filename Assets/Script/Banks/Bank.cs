@@ -13,19 +13,19 @@ namespace Script.Banks
 
         public DrollerySounds GetRandomSound()
         {
-            int random = UnityEngine.Random.Range(0, SoundBank.Count - 1);
+            int random = UnityEngine.Random.Range(0, SoundBank.Count);
             return SoundBank[random];
         }
         
         public DrollerySpecies GetRandomSpecie()
         {
-            int random = UnityEngine.Random.Range(0, SpeciesBank.Count - 1);
+            int random = UnityEngine.Random.Range(0, SpeciesBank.Count);
             return SpeciesBank[random];
         }
         
         public String GetRandomName()
         {
-            int random = UnityEngine.Random.Range(0, NameBank.Count - 1);
+            int random = UnityEngine.Random.Range(0, NameBank.Count);
             return NameBank[random];
         }
     }

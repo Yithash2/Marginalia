@@ -15,12 +15,20 @@ public class TimeManager : MonoBehaviour
 
         Instance = this;
     }
+
+    private void Start()
+    {
+        GameManager.Instance.SpawnNewDrollery();
+    }
     
     public int CurrentDay { get; private set; }
 
     public float secondsInADay = 60;
     public float endOfdayTime = 50;
+    
     public bool triggeredEndOfDay;
+    
+    [SerializeField, ReadOnly]
     private float _counter = 0;
 
     public float timeToSpawnNew = 30;
@@ -30,11 +38,11 @@ public class TimeManager : MonoBehaviour
     {
         _counter += Time.deltaTime;
 
-        if (_counter >= endOfdayTime && !triggeredEndOfDay)
+        /*if (_counter >= endOfdayTime && !triggeredEndOfDay)
         {
             triggeredEndOfDay = true;
             GameManager.Instance.MakeEveryDrolleryTired();
-        }
+        }*/
 
         _spawnCounter += Time.deltaTime;
         if (_spawnCounter >= timeToSpawnNew)
@@ -52,5 +60,10 @@ public class TimeManager : MonoBehaviour
             GameManager.Instance.AgeAllDrolleries();
             GameManager.Instance.MakeMostOrAllDrolleryEat();
         }
+    }
+
+    public float DayCompletion()
+    {
+        return _counter / secondsInADay;
     }
 }

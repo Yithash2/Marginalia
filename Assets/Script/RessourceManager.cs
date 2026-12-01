@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class RessourceManager : MonoBehaviour
@@ -17,9 +18,9 @@ public class RessourceManager : MonoBehaviour
         Instance = this;
     }
 
-    public int Letters;
-    public int Inks;
-    public int Pigments;
+    public float Letters;
+    public float Inks;
+    public float Pigments;
 
     public int TotalDrolleryCount;
     
@@ -40,5 +41,41 @@ public class RessourceManager : MonoBehaviour
     public GameObject GetRandomLetterFields()
     {
         return LetterFields[Random.Range(0, LetterFields.Count - 1)];
+    }
+
+    [CanBeNull]
+    public GameObject GetRessourceSource(DrolleryJob.JobType type)
+    {
+        switch (type)
+        {
+            case DrolleryJob.JobType.Glaneuse :
+                return GetRandomLetterFields();
+            case DrolleryJob.JobType.Encreuse :
+                return GetRandomInkVines();
+            case DrolleryJob.JobType.Broyeuse :
+                return GetRandomPigmentPile();
+            default:
+                return null;
+        }
+    }
+
+    public void AddRessource(DrolleryJob.Gain amount)
+    {
+        Letters += amount.Letter * Time.deltaTime;
+        Inks += amount.Ink * Time.deltaTime;
+        Pigments += amount.Pigment * Time.deltaTime;
+    }
+
+
+    public void RemoveRessource(int ink, int pigment)
+    {
+        Inks -= ink;
+        Pigments -= pigment;
+    }
+    public bool HasEnoughToBuild(Resource resource)
+    {
+        return resource.InkNeeded <= Inks &&
+               resource.PigmentNeeded <= Pigments &&
+               resource.BuilderNeeded <= GameManager.Instance.NumberOfBuilders;
     }
 }

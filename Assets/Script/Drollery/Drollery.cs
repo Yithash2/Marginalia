@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using Script.Banks;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -34,6 +35,8 @@ public class Drollery : MonoBehaviour
     
     [ReadOnly] public int currentLifetime;
 
+    public bool IsPicked;
+
     private void OnValidate()
     {
         job = DrolleryJob.Jobs[currentJob];
@@ -54,15 +57,21 @@ public class Drollery : MonoBehaviour
     {
         if (isSleeping) return;
         
+        if (currentEnergy <= 0)
+        {
+            currentEnergy = 0;
+            isTired = true;
+        }
+        
         if (isTired)
         {
             GameManager.Instance.RemoveAvancement(GameManager.Instance.GlobalStatistics.avancementLossPerSecondTired *
                                                   Time.fixedDeltaTime);
-            
-            print("AAAAAAAAAAAAa");
             if(!_tryingToSleep)
                 TryToGoSleep();
         }
+        
+        if (IsPicked) return;
         
         switch (currentState)
         {
@@ -70,27 +79,21 @@ public class Drollery : MonoBehaviour
                 Travel();
                 break;
             case DrolleryState.Ready :
-                if (isTired){
-                    var rdmH = Random.Range(0.2f, 0.8f);
-                    var rdmV = Random.Range(0.2f, 0.8f);
-
-                    var pos = Camera.main.ViewportToWorldPoint(new Vector3(rdmH, rdmV));
-                    pos.z = 0;
-                    var direction = (pos - transform.position).normalized;
-                    _targetPlace = direction + transform.position;
+                if (isTired)
+                {
+                    FindNewPlaceToTravel();
                     currentState = DrolleryState.Erring;
-                }else if (currentJob == DrolleryJob.JobType.None){
-                    var rdmH = Random.Range(0.2f, 0.8f);
-                    var rdmV = Random.Range(0.2f, 0.8f);
-
-                    var pos = Camera.main.ViewportToWorldPoint(new Vector3(rdmH, rdmV));
-                    pos.z = 0;
-                    var direction = (pos - transform.position).normalized;
-                    _targetPlace = direction + transform.position;
+                }else if (currentJob == DrolleryJob.JobType.None)
+                {
+                    FindNewPlaceToTravel();
                     currentState = DrolleryState.Erring;
                 }
-                else{
-                    Working();
+                else
+                {
+                    if (currentJob != DrolleryJob.JobType.Enlumineuse)
+                        Working();
+                    else
+                        Build();
                 }
                 break;
             case DrolleryState.Erring : 
@@ -98,18 +101,12 @@ public class Drollery : MonoBehaviour
                 break;
             
         }
-
-        if (currentEnergy <= 0)
-        {
-            currentEnergy = 0;
-            isTired = true;
-        }
         
     }
 
     private void Travel()
     {
-        transform.position = Vector3.Slerp(transform.position, _targetPlace, 0.125f);
+        transform.position = Vector3.Slerp(transform.position, _targetPlace, 0.0125f);
 
         if (Vector2.Distance(transform.position, _targetPlace) < 1f)
         {
@@ -119,34 +116,147 @@ public class Drollery : MonoBehaviour
 
     private void TravelToWonder()
     {
-        transform.position = Vector3.Lerp(transform.position, _targetPlace, 0.125f);
+        transform.position = Vector3.Lerp(transform.position, _targetPlace, 0.0125f);
+    }
+
+    private void FindNewPlaceToTravel()
+    {
+        var rdmH = Random.Range(0.2f, 0.8f);
+        var rdmV = Random.Range(0.2f, 0.8f);
+
+        var pos = Camera.main.ViewportToWorldPoint(new Vector3(rdmH, rdmV));
+        pos.z = 0;
+        var direction = (pos - transform.position).normalized;
+        _targetPlace = direction + transform.position;
     }
 
     private void Erring()
     {
+        TravelToWonder();
         if (Vector2.Distance(transform.position, _targetPlace) < 0.3f)
         {
-            var rdmH = Random.Range(0.2f, 0.8f);
-            var rdmV = Random.Range(0.2f, 0.8f);
-
-            var pos = Camera.main.ViewportToWorldPoint(new Vector3(rdmH, rdmV));
-            pos.z = 0;
-            var direction = (pos - transform.position).normalized * 2;
-            _targetPlace = direction + transform.position;
+            currentState = DrolleryState.Ready;
         }   
-        TravelToWonder();
+    }
+
+    public void Build()
+    {
+        var build = GameManager.Instance.WorkOnNextBuild();
+        if(build)
+            StartCoroutine(BuildCoroutine(build));
+        else
+        {
+            FindNewPlaceToTravel();
+            currentState = DrolleryState.Erring;
+        }
+    }
+
+    private IEnumerator BuildCoroutine(Building build)
+    {
+        _targetPlace = build.transform.position;
+        currentState = DrolleryState.Travelling;
+        
+        while (currentState != DrolleryState.Waiting)
+        {
+            if (IsPicked)
+            {
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
+            
+            yield return 0;
+        }
+        
+        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=Time.deltaTime)
+        {
+            if (IsPicked)
+            {
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
+            
+            yield return 0;
+        }
+
+        build.numberOfBuilderBuilding++;
+        GameManager.Instance.CheckConstruction(build);
+
+        while (build.IsGettingPlaced)
+        {
+            if (isTired || _isDying || IsPicked)
+            {
+                if (build.numberOfBuilderBuilding == build.RessourcesNeeded.BuilderNeeded)
+                {
+                    build.numberOfBuilderBuilding--;
+                    GameManager.Instance.AddBuildingBack(build);
+                }else
+                    build.numberOfBuilderBuilding--;
+                
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
+            
+            yield return 0;
+        }
+        
+        currentState = DrolleryState.Ready;
     }
 
     public void Working()
     {
-        
+        StartCoroutine(WorkCoroutine());
     }
 
+    private IEnumerator WorkCoroutine()
+    {
+        var go = RessourceManager.Instance.GetRessourceSource(currentJob);
+        
+        _targetPlace = go.transform.position;
+        currentState = DrolleryState.Travelling;
+
+        while (currentState != DrolleryState.Waiting)
+        {
+            if (IsPicked)
+            {
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
+            yield return 0;
+        }
+        
+        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=Time.deltaTime)
+        {
+            if (IsPicked)
+            {
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
+            
+            yield return 0;
+        }
+
+        while (!isTired)
+        {
+            
+            if (IsPicked)
+            {
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
+            
+            RessourceManager.Instance.AddRessource(job.GainPerCycle);
+            currentEnergy -= GameManager.Instance.GlobalStatistics.energyPerSecondOfWork * Time.deltaTime * GameManager.Instance.CurrentJobMult(this);
+            yield return 0;
+        }
+    }
+    
     public void TryToGoSleep()
     {
         Building appartCity =
             GameManager.Instance.TryFindClosestBuilding(transform.position, Building.BuildingType.Sleep);
 
+        print(appartCity);
+        
         if (appartCity)
         {
             _tryingToSleep = true;
@@ -168,20 +278,13 @@ public class Drollery : MonoBehaviour
                 yield break;
             }
             
-            if (!appartCity.CanGetIn())
-            {
-                currentState = DrolleryState.Ready;
-                _tryingToSleep = false;
-                yield break;
-            }
-            
             yield return 0;
         }
         
         
         isSleeping = true;
 
-        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=1)
+        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=Time.deltaTime)
         {
             if (_isDying)
             {
@@ -194,7 +297,7 @@ public class Drollery : MonoBehaviour
         
         _spriteRenderer.enabled = false;
         
-        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeSleeping; t+=1)
+        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeSleeping; t+=Time.deltaTime)
         {
             if (_isDying)
             {
@@ -221,7 +324,6 @@ public class Drollery : MonoBehaviour
         name = GameManager.Instance.TheAmazingDrolleryBank.GetRandomName();
         specie = GameManager.Instance.TheAmazingDrolleryBank.GetRandomSpecie();
         sound = GameManager.Instance.TheAmazingDrolleryBank.GetRandomSound();
-        // TODO : Logique du temps : dayBornIn = currentDay
         currentLifetime = Random.Range(0, 3);
         currentEnergy = GameManager.Instance.GlobalStatistics.amountOfEnergyPerDay;
     }
@@ -244,6 +346,7 @@ public class Drollery : MonoBehaviour
 
     public void Learn(DrolleryJob newJob)
     {
+        print("J'apprend");
         StartCoroutine(LearnCoroutine(newJob));
     }
 
@@ -265,7 +368,7 @@ public class Drollery : MonoBehaviour
         
         school.PlacesDisponible++;
         
-        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=1)
+        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=Time.deltaTime)
         {
             if (_isDying)
             {
@@ -278,7 +381,7 @@ public class Drollery : MonoBehaviour
         
         _spriteRenderer.enabled = false;
 
-        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToLearn; t+=1)
+        for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToLearn; t+=Time.deltaTime)
         {
             if (_isDying)
             {
@@ -290,6 +393,7 @@ public class Drollery : MonoBehaviour
         }
 
         _spriteRenderer.enabled = true;
+        currentJob = newJob.type;
         job = newJob;
         school.PlacesDisponible--;
 

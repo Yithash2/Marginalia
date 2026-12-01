@@ -10,41 +10,27 @@ using Vector3 = UnityEngine.Vector3;
 
     public class PlacementManager : MonoBehaviour
     {
+        
         public static PlacementManager Instance{
             get;
             protected set;
         }
         
-        [SerializeField] private PlayerInput _inputActions;
-        public Vector2 MousePos => _inputActions.actions["MousePos"].ReadValue<Vector2>();
         public LayerMask layerGrid;
-        public bool Clicked { get; private set; }
+       
 
         public Building CurrentObjectInHand;
 
-        private void OnEnable()
-        {
-            _inputActions.actions["MouseClick"].started += context => Clicked = true;
-            _inputActions.actions["MouseClick"].canceled += context => Clicked = false;
-        }
         
-        private void OnDisable()
-        {
-            if (_inputActions.actions != null)
-            {
-                _inputActions.actions["MouseClick"].started -= context => Clicked = true;
-                _inputActions.actions["MouseClick"].canceled -= context => Clicked = false;
-            }
-        }
-        
-
         public PlacementGrid grid;
 
-        private void FixedUpdate()
+        private void Update()
         {
+            if (!GameManager.Instance.IsBuilding) return;
             if (CurrentObjectInHand == null) return;
 
-            var center = Camera.main.ScreenToWorldPoint(MousePos);
+            var center = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePos);
+            center.z = 0;
             
             if(Physics2D.OverlapPoint(center, layerGrid.value))
             {
@@ -62,14 +48,20 @@ using Vector3 = UnityEngine.Vector3;
                 {
                     CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
 
-                    if (Clicked && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
+                    if (InputManager.Instance.Clicked && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
                     {
+                        print("BBBBBBBBBBBBBBBBBB");
                         CurrentObjectInHand.Place();
-                        GameManager.Instance.AddBuilding(CurrentObjectInHand);
+                        print(CurrentObjectInHand.type);
+                        GameManager.Instance.IsBuilding = false;
                         CurrentObjectInHand = null;
                     } 
                 }
                     
+            }
+            else
+            {
+                CurrentObjectInHand.transform.position = center;
             }
         }
 

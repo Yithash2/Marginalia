@@ -4,17 +4,19 @@ namespace Placements
 {
     public class Garden : Building
     {
-        [SerializeField] private int constructorNeed = 2;
-        [SerializeField] private int inkNeed = 12;
-        [SerializeField] private int pigmentNeed = 8;
-        
         [SerializeField] private float timeNeed = 15;
+
+        [SerializeField, Range(0,200)] private float paperPickerEffectivenessAddPourcentage = 20;
         
         private void Awake()
         {
-            RessourcesNeeded = new Resource(constructorNeed, inkNeed, pigmentNeed);
             type = BuildingType.Garden;
             TimeToConstruct = timeNeed;
+        }
+
+        public override void PlacedEffect()
+        {
+            GameManager.Instance.currentMultPagePicker += paperPickerEffectivenessAddPourcentage / 100;
         }
     }
 }

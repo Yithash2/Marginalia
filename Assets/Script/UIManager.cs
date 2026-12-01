@@ -1,0 +1,165 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class UIManager : MonoBehaviour
+{
+    public static UIManager Instance{
+        get;
+        protected set;
+    }
+    
+    private void Awake()
+    {
+        if (Instance != this && Instance !=  null)
+        {
+            DestroyImmediate(this.gameObject);
+        }
+
+        Instance = this;
+    }
+    
+    [SerializeField] private GameObject DrolleryPanel;
+
+    public GraphicRaycaster graphicRaycaster;
+    public EventSystem EventSystem;
+     
+    [SerializeField] private TextMeshProUGUI DrolleryNameTMP;
+    [SerializeField] private TextMeshProUGUI DrolleryEnergyTMP;
+    [SerializeField] private TextMeshProUGUI DrolleryLifeTMP;
+    [SerializeField] private TextMeshProUGUI DrolleryRoleTMP;
+    [SerializeField] private Slider DrolleryEnergySlider;
+    [SerializeField] private Slider DrolleryLifeSlider;
+
+    [SerializeField] private Button PaperPickerButton;
+    [SerializeField] private Button InkMakerButton;
+    [SerializeField] private Button PigmentCrusherButton;
+    [SerializeField] private Button BuilderButton;
+
+    [SerializeField] private List<Building> BuildingPrefab;
+
+    [SerializeField] private List<Button> buildButton;
+
+    [SerializeField] private TextMeshProUGUI LetterTMP;
+    [SerializeField] private TextMeshProUGUI InkTMP;
+    [SerializeField] private TextMeshProUGUI PigmentTMP;
+
+    [SerializeField] private TextMeshProUGUI AvancementTMP;
+    [SerializeField] private Slider AvancementSlider;
+    
+    [SerializeField] private TextMeshProUGUI DayTMP;
+    [SerializeField] private Slider DaySlider;
+    
+
+    public void Update()
+    {
+        for (int i = 0; i < buildButton.Count; i++)
+        {
+            buildButton[i].interactable =
+                RessourceManager.Instance.HasEnoughToBuild(BuildingPrefab[i].RessourcesNeeded);
+        }
+
+        AvancementSlider.value = GameManager.Instance.Avancement / 100;
+        AvancementTMP.text = $"Enlumuminiure {GameManager.Instance.Avancement}%";
+
+        DayTMP.text = $"Jour {TimeManager.Instance.CurrentDay}";
+        DaySlider.value = TimeManager.Instance.DayCompletion();
+
+        LetterTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Letters)} Lettres";
+        InkTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Inks)} Encres";
+        PigmentTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Pigments)} Pigments";
+    }
+
+    public void MakeSelectedBuilder()
+    {
+        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Enlumineuse]);
+    }
+
+    public void MakeSelectedInkMaker()
+    {
+        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Encreuse]);
+    }
+
+    public void MakeSelectedPaperPicker()
+    {
+        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Glaneuse]);
+        
+    }
+
+    public void MakeSelectedPigmentCrusher()
+    {
+        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Broyeuse]);
+        
+    }
+
+    public void OnNewDrollerySelected(Drollery drollery)
+    {
+        DrolleryPanel.SetActive(true);
+        DrolleryNameTMP.text = drollery.name;
+        DrolleryEnergyTMP.text = $"{drollery.currentEnergy}/100";
+        DrolleryLifeTMP.text = $"{drollery.currentLifetime}/12";
+        
+        DrolleryEnergySlider.value = drollery.currentEnergy / 100f;
+        DrolleryLifeSlider.value = drollery.currentLifetime / 12f;
+
+        switch (drollery.currentJob)
+        {
+            case DrolleryJob.JobType.Glaneuse:
+                PaperPickerButton.interactable = false;
+                break;
+            case DrolleryJob.JobType.Encreuse :
+                InkMakerButton.interactable = false;
+                break;
+            case DrolleryJob.JobType.Broyeuse :
+                PigmentCrusherButton.interactable = false;
+                break;
+            case DrolleryJob.JobType.Enlumineuse :
+                BuilderButton.interactable = false;
+                break;
+        }
+
+        if (!GameManager.Instance.hasSchool)
+        {
+            DeactivateAllButtons();
+        }
+    }
+
+    public void OnDrolleryDeselect()
+    {
+        DrolleryPanel.SetActive(false);
+        ActivateAllButtons();
+    }
+
+    public void DeactivateAllButtons()
+    {
+        PaperPickerButton.interactable = false;
+        InkMakerButton.interactable = false;
+        PigmentCrusherButton.interactable = false;
+        BuilderButton.interactable = false;
+    }
+
+    public void ActivateAllButtons()
+    {
+        PaperPickerButton.interactable = true;
+        InkMakerButton.interactable = true;
+        PigmentCrusherButton.interactable = true;
+        BuilderButton.interactable = true;
+    }
+
+    public void SpawnBuilingOfType(int type)
+    {
+        if (RessourceManager.Instance.HasEnoughToBuild(BuildingPrefab[type].RessourcesNeeded))
+        {
+            GameManager.Instance.IsBuilding = true;
+            var go = Instantiate(BuildingPrefab[type].prefab);
+            if(PlacementManager.Instance.CurrentObjectInHand)
+                Destroy(PlacementManager.Instance.CurrentObjectInHand.gameObject);
+            PlacementManager.Instance.CurrentObjectInHand = go.GetComponent<Building>();
+            
+        }
+        
+    }
+}

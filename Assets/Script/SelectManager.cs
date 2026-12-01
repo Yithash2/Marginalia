@@ -1,0 +1,75 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class SelectManager : MonoBehaviour
+{
+    public static SelectManager Instance{
+        get;
+        protected set;
+    }
+    public Drollery Selected { get; private set; }
+
+    public LayerMask drolleryLayer;
+    public LayerMask groundLayer;
+    private void Awake()
+    {
+        if (Instance != this && Instance !=  null)
+        {
+            DestroyImmediate(this.gameObject);
+        }
+
+        Instance = this;
+    }
+
+    private void Update()
+    {
+        if (GameManager.Instance.IsBuilding) return;
+        
+        var pos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePos);
+        
+        var eventData = new PointerEventData(UIManager.Instance.EventSystem);
+        eventData.position = InputManager.Instance.MousePos;
+        
+        List<RaycastResult> results = new List<RaycastResult>();
+
+        UIManager.Instance.graphicRaycaster.Raycast(eventData, results);
+        
+        pos.z = 0;
+        transform.position = pos;
+
+        if (InputManager.Instance.Clicked)
+        {
+            var result = Physics2D.OverlapCircle(transform.position, 0.05f, drolleryLayer.value);
+            if (result)
+            {
+                if (Selected)
+                {
+                    Selected.IsPicked = false;
+                    UIManager.Instance.OnDrolleryDeselect();
+                }
+                
+                Selected = result.GetComponent<Drollery>();
+                Selected.IsPicked = true;
+                UIManager.Instance.OnNewDrollerySelected(Selected);
+
+            }
+            else if(results.Count == 0)
+            {
+                if (Selected)
+                {
+                    Selected.IsPicked = false;
+                    Selected = null;
+                    UIManager.Instance.OnDrolleryDeselect();
+                }
+                
+            }
+        }
+        else if(InputManager.Instance.Drag && Selected)
+        {
+            Selected.transform.position = transform.position;
+        }
+    }
+}

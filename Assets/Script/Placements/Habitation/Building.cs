@@ -17,23 +17,22 @@ public abstract class Building : MonoBehaviour
         get;
         protected set;
     } = -1;
-    
-    public int PlacesDisponible{
-        get;
-        set;
-    }
+
+    public int PlacesDisponible;
 
     public bool Placed{
         get;
         protected set;
     }
-    public Resource RessourcesNeeded{
-        get;
-        protected set;
-    }
 
-    public BoxCollider2D collider;
+    public bool IsGettingPlaced { get; private set; }
+    private float _completion;
+    public int numberOfBuilderBuilding;
     
+    public Resource RessourcesNeeded;
+    public BoxCollider2D collider;
+
+    public GameObject prefab;
     public float TimeToConstruct{
         get;
         protected set;
@@ -45,17 +44,36 @@ public abstract class Building : MonoBehaviour
     }
     public virtual void Ability(){}
     
+    public virtual void PlacedEffect(){}
+    
     public void Place()
     {
         bool hasBeenPlaced = PlacementManager.Instance.grid.PlaceObject(this);
-        
+
         if (hasBeenPlaced)
-            Placed = true;
+        {
+            IsGettingPlaced = true;
+            RessourceManager.Instance.RemoveRessource(RessourcesNeeded.InkNeeded, RessourcesNeeded.PigmentNeeded);
+            GameManager.Instance.AddBuildingToBeBuilt(this);
+        }
+
     }
     
     private void Update()
     {
         Ability();
+
+        if (IsGettingPlaced && numberOfBuilderBuilding > 0)
+        {
+            _completion += Time.deltaTime / ((RessourcesNeeded.BuilderNeeded + 1) - numberOfBuilderBuilding);
+            if (_completion >= TimeToConstruct)
+            {
+                IsGettingPlaced = false;
+                Placed = true;
+                GameManager.Instance.AddBuilding(this);
+                PlacedEffect();
+            }
+        }
     }
 
     private void OnValidate()
@@ -65,19 +83,20 @@ public abstract class Building : MonoBehaviour
 
     public bool CanGetIn()
     {
-        return NumberOfMaxPlaces < 0 || PlacesDisponible < NumberOfMaxPlaces;
+        return NumberOfMaxPlaces <= 0 || PlacesDisponible < NumberOfMaxPlaces;
     }
 }
 
+[Serializable]
 public struct Resource
 {
-    public int ConstructorNeeded;
+    public int BuilderNeeded;
     public int InkNeeded;
     public int PigmentNeeded;
 
-    public Resource(int constructor, int ink, int pigment)
+    public Resource(int builder, int ink, int pigment)
     {
-        ConstructorNeeded = constructor;
+        BuilderNeeded = builder;
         InkNeeded = ink;
         PigmentNeeded = pigment;
     }

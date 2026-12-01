@@ -87,8 +87,8 @@ namespace Placements
 
          private void OnValidate()
          {
-             var rd = GetComponent<SpriteRenderer>();
-             Bound1 = rd.bounds.min;
+            
+             var rd = GetComponent<SpriteRenderer>(); Bound1 = rd.bounds.min;
              Bound2 = rd.bounds.max;
              
              size = WorldToGridIndex(new Vector2(Bound2.x,Bound2.y));
