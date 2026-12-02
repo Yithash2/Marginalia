@@ -20,8 +20,8 @@ namespace Placements
              size = WorldToGridIndex(new Vector2(Bound2.x,Bound2.y));
              _grid = new Node[size.x,size.y];
              for(int h = 0; h<size.x; h++)
-             for(int w = 0; w<size.y; w++)
-                 _grid[h,w] = new Node();
+             for (int w = 0; w < size.y; w++)
+                 _grid[h, w] = new Node();
          }
 
          public bool PlaceObject(Building obj)
@@ -31,12 +31,26 @@ namespace Placements
                  return false;
              }
              
-             return ValidObjectDirectPlacement(obj);
+             var b = ValidObjectDirectPlacement(obj, out List<Node> used);
+
+             if (b)
+             {
+                 foreach (Node n in used)
+                 {
+                     n.Blocked = true;
+                 }
+             }
+             
+             return b;
 
          }
 
-         public bool ValidObjectDirectPlacement(Building obj)
+         public bool ValidObjectDirectPlacement(Building obj, out List<Node> used)
          {
+             used = new List<Node>();
+             
+             if (!InBound(obj.transform.position))
+                 return false;
              
              var min = obj.collider.bounds.min;
              var max = obj.collider.bounds.max;
@@ -51,10 +65,13 @@ namespace Placements
              for(int i = minIndex.x; i <= maxIndex.x; i++)
              for (int j = minIndex.y; j <= maxIndex.y; j++)
              {
-                 
-                 if (_grid[i, j].Blocked && !_grid[i,j].Blocked){ //Si l'espace est occuper
+                 if (_grid[i, j].Blocked){ //Si l'espace est occuper
+                     used = new List<Node>();
                      return false;
                  }
+                 
+                used.Add(_grid[i, j]);
+                 
              }
 
              return true;

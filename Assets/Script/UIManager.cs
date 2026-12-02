@@ -54,6 +54,15 @@ public class UIManager : MonoBehaviour
     
     [SerializeField] private TextMeshProUGUI DayTMP;
     [SerializeField] private Slider DaySlider;
+
+    [Serializable]
+    private struct TimeScale
+    {
+        public Button Btn;
+        public float Scale;
+    }
+    
+    [SerializeField] private List<TimeScale> timeScaleButton;
     
 
     public void Update()
@@ -98,7 +107,6 @@ public class UIManager : MonoBehaviour
 
     public void OnNewDrollerySelected(Drollery drollery)
     {
-        DrolleryPanel.SetActive(true);
         DrolleryNameTMP.text = drollery.name;
         DrolleryEnergyTMP.text = $"{Mathf.Floor(drollery.currentEnergy)}/100";
         DrolleryLifeTMP.text = $"{drollery.currentLifetime}/12";
@@ -130,11 +138,14 @@ public class UIManager : MonoBehaviour
         {
             DeactivateAllButtons();
         }
+        
+        animator.SetBool("DrollerySelected", true);
     }
 
     public void OnDrolleryDeselect()
     {
-        DrolleryPanel.SetActive(false);
+        animator.SetBool("DrollerySelected", false);
+        //DrolleryPanel.SetActive(false);
     }
 
     public void DeactivateAllButtons()
@@ -176,5 +187,15 @@ public class UIManager : MonoBehaviour
     private void OpenCloseBuildPanel(bool b)
     {
         animator.SetBool("IsBuilding",b);
+    }
+
+    public void ChangeTimeRate(int current)
+    {
+        Time.timeScale = timeScaleButton[current].Scale;
+        foreach (var btn in timeScaleButton)
+        {
+            btn.Btn.interactable = true;
+        }
+        timeScaleButton[current].Btn.interactable = false;
     }
 }

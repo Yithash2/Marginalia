@@ -1,4 +1,5 @@
 ﻿using System;
+using Placements;
 using UnityEngine;
 
 public abstract class Building : MonoBehaviour
@@ -46,9 +47,9 @@ public abstract class Building : MonoBehaviour
     
     public virtual void PlacedEffect(){}
     
-    public void Place()
+    public void Place(PlacementGrid grid)
     {
-        bool hasBeenPlaced = PlacementManager.Instance.grid.PlaceObject(this);
+        bool hasBeenPlaced = grid.PlaceObject(this);
 
         if (hasBeenPlaced)
         {

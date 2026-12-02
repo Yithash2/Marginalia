@@ -20,9 +20,7 @@ using Vector3 = UnityEngine.Vector3;
        
 
         public Building CurrentObjectInHand;
-
         
-        public PlacementGrid grid;
 
         private void Update()
         {
@@ -31,14 +29,15 @@ using Vector3 = UnityEngine.Vector3;
 
             var center = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePos);
             center.z = 0;
-            
-            if(Physics2D.OverlapPoint(center, layerGrid.value))
+            var col = Physics2D.OverlapPoint(center, layerGrid.value);
+            if(col)
             {
+                var grid = col.GetComponent<PlacementGrid>();
                 var indexs = grid.WorldToGridIndex(center);
                 var gridCoord = grid.GridToWorld(indexs.x, indexs.y);
                 CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
-                bool b = grid.ValidObjectDirectPlacement(CurrentObjectInHand); 
-                
+                bool b = grid.ValidObjectDirectPlacement(CurrentObjectInHand, out var _); 
+                print(b);
                 if (!b)
                 {
                     CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
@@ -50,7 +49,7 @@ using Vector3 = UnityEngine.Vector3;
 
                     if (InputManager.Instance.Clicked && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
                     {
-                        CurrentObjectInHand.Place();
+                        CurrentObjectInHand.Place(grid);
                         print(CurrentObjectInHand.type);
                         GameManager.Instance.IsBuilding = false;
                         CurrentObjectInHand = null;
