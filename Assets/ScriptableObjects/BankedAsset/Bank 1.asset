@@ -14,4 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Script.Banks.Bank
   SoundBank: []
   SpeciesBank: []
-  NameBank: []
+  NameBank:
+  - "Cun\xE9gonde"
+  - Bertrude
+  - Pietro
+  - Hildegarde
+  - "Y\xE9m\xE9reuge le Con"
+  - Angemain
+  - Charlemage
+  - Tinuque le Fier
+  - Ahrabrab l'Abominable
+  - Saint Sakim
+  - Nathalric le Noble
+  - Queunam le Cuistre
+  - Fiodor le Franc
+  - Drustan le Duc
+  - Gourgandine
+  - "M\xE8re Morrigane"
+  - "Ali\xE9nor l'Abyssale"
+  - Diabux Alenbe
+  - Maximus le Martyr
+  - Gontrand le Gueux
+  - Plectrude
+  - "Uld\xE9gonde"
+  - Franchonnette
+  - Hadagonde
+  - "Pantal\xE9onne"
+  - Quinquenelle
+  - Trudianne
+  - Valtrude
+  - "Xavi\xE9rina"
+  - Bergerette
+  - Chrisabelle
+  - "Jos\xE9phandre"
+  - Rosembert
