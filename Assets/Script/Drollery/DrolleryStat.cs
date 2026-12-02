@@ -14,4 +14,10 @@ public class DrolleryStat : ScriptableObject
 
     public float avancementLossPerSecondTired = 0.02f;
     public float avancementLossPerUnnaturalDeath = 2f;
+
+    public float distanceToTravelWhileWandering = 5;
+    public Vector2 randomOfsrtWanderingDistance = new Vector2(-1, 1.5f);
+    
+    public float drolerySpeed = 5f;
+    public Vector2 randomSpeedOffsetRange = new Vector2(-2f, 3f);
 }

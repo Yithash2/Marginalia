@@ -44,6 +44,15 @@ public class GameManager : MonoBehaviour
         });
         _drolleries = new List<Drollery>();
     }
+    
+    public void SetTextTransparency(Vector2 position, float distance)
+    {
+        foreach (var drollery in _drolleries)
+        {
+            var d = Vector2.Distance(position, drollery.transform.position);
+            drollery.TextTransparency(Mathf.Pow(d/distance,2));
+        }
+    }
 
     public bool CanAddBuilding(Building build)
     {
@@ -167,9 +176,9 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        var numberFed = Mathf.Min(_drolleries.Count, RessourceManager.Instance.Letters);
-        if (RessourceManager.Instance.Letters < _drolleries.Count) {
-            var difference = _drolleries.Count - RessourceManager.Instance.Letters;
+        var numberFed = Mathf.Min(_drolleries.Count*3, RessourceManager.Instance.Letters);
+        if (RessourceManager.Instance.Letters < _drolleries.Count*3) {
+            var difference = _drolleries.Count*3 - RessourceManager.Instance.Letters;
             var copy = new List<Drollery>(_drolleries);
             for (int i = 0; i < difference; i++) {
                 var rdmIndex = Random.Range(0, copy.Count);
@@ -177,7 +186,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        RessourceManager.Instance.Letters -= numberFed;
+        RessourceManager.Instance.Letters -= numberFed * 3;
     }
 
     public void AgeAllDrolleries()

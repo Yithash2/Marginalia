@@ -14,23 +14,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Script.Banks.Bank
   SoundBank:
   - {fileID: 11400000, guid: 9625b3b0171cfc54a92c52b42202f187, type: 2}
-  - {fileID: 11400000, guid: 835fe30255609d94eabcbb068902f2e3, type: 2}
-  - {fileID: 11400000, guid: 94d75e81876ba734e85f486f3edee3e7, type: 2}
-  - {fileID: 11400000, guid: f424a2fc8c8640f43bd95c1beed5b3ed, type: 2}
-  - {fileID: 11400000, guid: c2a8de7fceb764042845d7d1f114fd57, type: 2}
   SpeciesBank:
   - {fileID: 11400000, guid: 7d1ceef139557de418c01ca04a7f6720, type: 2}
-  - {fileID: 11400000, guid: e00863003e941a6429fc3f217b6c5ed5, type: 2}
-  - {fileID: 11400000, guid: ebb861ab501becd46b467f9d39386a9d, type: 2}
-  - {fileID: 11400000, guid: 31bcc731663e3794894e748d38aaeb11, type: 2}
-  - {fileID: 11400000, guid: 5483e8f8f987b9147892e19c63badf77, type: 2}
-  - {fileID: 11400000, guid: da958e09041ae2a47a848a0c6a3b3d47, type: 2}
-  - {fileID: 11400000, guid: 7ee4b29a534e4434581fde235ba57c04, type: 2}
-  - {fileID: 11400000, guid: 72c740e2be67a4e48a984384e758a8f2, type: 2}
+  - {fileID: 11400000, guid: a16c2b944676a6a4289b479368c58b44, type: 2}
+  - {fileID: 11400000, guid: 0d4d18ba97edc484fb4a547487f67775, type: 2}
+  - {fileID: 11400000, guid: 2ada9a0a47add5346b3934f114705106, type: 2}
+  - {fileID: 11400000, guid: 6a21d1824a87c0c40a523c0625736366, type: 2}
+  - {fileID: 11400000, guid: ab3b4189c721de34babc7d5b7ddacc3f, type: 2}
+  - {fileID: 11400000, guid: c1cf2d29c11ae8140aaf9c4c7ac39f89, type: 2}
+  - {fileID: 11400000, guid: f5ad1c02579d62f47a9b031e00e6f8b7, type: 2}
   NameBank:
   - "Cun\xE9gonde"
   - Bertrude
   - Pietro
-  - Pietro
-  - Pietro
-  - Pietro
+  - Hildegarde
+  - "Y\xE9m\xE9reuge le Con"
+  - Angemain
+  - Charlemage
+  - Tinuque le Fier
+  - Ahrabrab l'Abominable
+  - Saint Sakim
+  - Nathalric le Noble
+  - Queunam le Cuistre
+  - Fiodor le Franc
+  - Drustan le Duc
+  - Gourgandine
+  - "M\xE8re Morrigane"
+  - "Ali\xE9nor l'Abyssale"
+  - Diabux Alenbe
+  - Maximus le Martyr
+  - Gontrand le Gueux
+  - Plectrude
+  - "Uld\xE9gonde"
+  - Franchonnette
+  - Hadagonde
+  - "Pantal\xE9onne"
+  - Quinquenelle
+  - Trudianne
+  - Valtrude
+  - "Xavi\xE9rina"
+  - Bergerette
+  - Chrisabelle
+  - "Jos\xE9phandre"
+  - Rosembert

@@ -2,17 +2,22 @@
 using System.Collections;
 using System.Collections.Generic;
 using Script.Banks;
+using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class Drollery : MonoBehaviour
 {
-    private SpriteRenderer _spriteRenderer;
-    private Animator _animator;
+    [SerializeField] private TextMeshPro nameTMP;
     
+    private SpriteRenderer _spriteRenderer;
+    private DrolleryAnimator _animator;
+    
+    [Header("Drollery Visual & Audio")]
     public DrollerySpecies specie;
     public DrollerySounds sound;
 
+    [Header("Job")]
     public DrolleryJob.JobType currentJob;
     
     [ReadOnly, NoName] public DrolleryJob job;
@@ -24,27 +29,45 @@ public class Drollery : MonoBehaviour
 
     private Vector3 _targetPlace;
 
+
+    [Header("State")]
     [ReadOnly] public DrolleryState currentState = DrolleryState.Ready;
     [ReadOnly] public bool isTired;
     [ReadOnly] public bool isSleeping;
     private bool _tryingToSleep;
-
     private bool _isDying;
 
-    [ReadOnly] public float currentEnergy;
-    
+    [Header("Life Cycle")] [ReadOnly] public float currentEnergy = 100;
     [ReadOnly] public int currentLifetime;
 
+    [HideInInspector]
     public bool IsPicked;
+
+    [Serializable]
+    struct WiggleParam
+    {
+        public float peridod;
+        public float magnitude;
+    }
+
+    [Header("Movement")]
+    [SerializeField] private WiggleParam wiggle;
+    private float _speed;
+
 
     private void OnValidate()
     {
         job = DrolleryJob.Jobs[currentJob];
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _animator = GetComponentInChildren<DrolleryAnimator>();
     }
 
     private void OnEnable()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _animator = GetComponentInChildren<DrolleryAnimator>();
     }
 
     private void Start()
@@ -103,20 +126,42 @@ public class Drollery : MonoBehaviour
         }
         
     }
+    
+    public void TextTransparency(float t)
+    {
+        nameTMP.gameObject.SetActive(t <= 1);
+
+        nameTMP.color = new Color(nameTMP.color.r, nameTMP.color.g, nameTMP.color.b, 1-(t > 1 ? 1 : (t < 0) ? 0 : t));
+    }
 
     private void Travel()
     {
-        transform.position = Vector3.Slerp(transform.position, _targetPlace, 0.0125f);
+        Move();
 
         if (Vector2.Distance(transform.position, _targetPlace) < 1f)
         {
+            _animator.ChangeState(DrolleryAnimator.AnimatorState.Iddle);
             currentState = DrolleryState.Waiting;
         }
     }
 
-    private void TravelToWonder()
+    private bool _isTransitionning;
+    private IEnumerator ChangeStateIn(float seconds, DrolleryState state)
     {
-        transform.position = Vector3.Lerp(transform.position, _targetPlace, 0.0125f);
+        yield return new WaitForSeconds(seconds);
+
+        currentState = state;
+        _isTransitionning = false;
+    }
+
+    private void Move(float mult = 1)
+    {
+        _animator.ChangeState(DrolleryAnimator.AnimatorState.Walking);
+        _animator.SetWalkMagnitude(_speed * mult);
+        var direction = (Vector2)(_targetPlace- transform.position).normalized;
+        var normal = new Vector2(-direction.y, direction.x);
+        transform.position += (Vector3)
+            (direction * (_speed * mult * Time.deltaTime)  + normal * (Mathf.Sin(Time.fixedTime * wiggle.peridod*mult) * wiggle.magnitude * mult));
     }
 
     private void FindNewPlaceToTravel()
@@ -127,16 +172,22 @@ public class Drollery : MonoBehaviour
         var pos = Camera.main.ViewportToWorldPoint(new Vector3(rdmH, rdmV));
         pos.z = 0;
         var direction = (pos - transform.position).normalized;
-        _targetPlace = direction + transform.position;
+        var offset = Random.Range(GameManager.Instance.GlobalStatistics.randomOfsrtWanderingDistance.x,
+            GameManager.Instance.GlobalStatistics.randomOfsrtWanderingDistance.y);
+        _targetPlace = direction * (GameManager.Instance.GlobalStatistics.distanceToTravelWhileWandering + offset) + transform.position;
     }
 
     private void Erring()
     {
-        TravelToWonder();
-        if (Vector2.Distance(transform.position, _targetPlace) < 0.3f)
+        if (Vector2.Distance(transform.position, _targetPlace) < 0.3f && !_isTransitionning)
         {
-            currentState = DrolleryState.Ready;
-        }   
+            _animator.ChangeState(DrolleryAnimator.AnimatorState.Iddle);
+            _isTransitionning = true;
+            StartCoroutine(ChangeStateIn(GameManager.Instance.GlobalStatistics.timeToWait, DrolleryState.Ready));
+        }else if (!_isTransitionning)
+        {
+            Move(0.25f);
+        }
     }
 
     public void Build()
@@ -254,8 +305,6 @@ public class Drollery : MonoBehaviour
     {
         Building appartCity =
             GameManager.Instance.TryFindClosestBuilding(transform.position, Building.BuildingType.Sleep);
-
-        print(appartCity);
         
         if (appartCity)
         {
@@ -322,10 +371,12 @@ public class Drollery : MonoBehaviour
     {
         GameManager.Instance.AddDrollery(this);
         name = GameManager.Instance.TheAmazingDrolleryBank.GetRandomName();
-        specie = GameManager.Instance.TheAmazingDrolleryBank.GetRandomSpecie();
         sound = GameManager.Instance.TheAmazingDrolleryBank.GetRandomSound();
         currentLifetime = Random.Range(0, 3);
+        var stat = GameManager.Instance.GlobalStatistics;
+        _speed = stat.drolerySpeed + Random.Range(stat.randomSpeedOffsetRange.x, stat.randomSpeedOffsetRange.y);
         currentEnergy = GameManager.Instance.GlobalStatistics.amountOfEnergyPerDay;
+        nameTMP.text = name;
     }
 
     public void Die(bool famine)
@@ -346,7 +397,6 @@ public class Drollery : MonoBehaviour
 
     public void Learn(DrolleryJob newJob)
     {
-        print("J'apprend");
         StartCoroutine(LearnCoroutine(newJob));
     }
 
@@ -396,7 +446,8 @@ public class Drollery : MonoBehaviour
         currentJob = newJob.type;
         job = newJob;
         school.PlacesDisponible--;
-
+        specie = GameManager.Instance.TheAmazingDrolleryBank.GetRandomSpecie();
+        _spriteRenderer.sprite = specie.Sprite;
         currentState = DrolleryState.Ready;
 
     }

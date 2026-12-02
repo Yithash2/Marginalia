@@ -50,7 +50,6 @@ using Vector3 = UnityEngine.Vector3;
 
                     if (InputManager.Instance.Clicked && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
                     {
-                        print("BBBBBBBBBBBBBBBBBB");
                         CurrentObjectInHand.Place();
                         print(CurrentObjectInHand.type);
                         GameManager.Instance.IsBuilding = false;

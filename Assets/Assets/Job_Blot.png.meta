@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 95dc8774ba20ab64d96d9ea8aaaca67a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3913063113162413850
+    second: Job_Blot_0
+  - first:
+      213: -8272687655832317033
+    second: Job_Blot_1
+  - first:
+      213: -1157490864485941739
+    second: Job_Blot_2
+  - first:
+      213: -6067534314579814548
+    second: Job_Blot_3
+  - first:
+      213: 3286676139790998398
+    second: Job_Blot_4
+  - first:
+      213: 7303296810203998705
+    second: Job_Blot_5
+  - first:
+      213: -6360025816669963612
+    second: Job_Blot_6
+  - first:
+      213: -5809205482603530369
+    second: Job_Blot_7
+  - first:
+      213: 6547347415177687454
+    second: Job_Blot_8
+  - first:
+      213: 8736659319445548736
+    second: Job_Blot_9
+  - first:
+      213: -4095724365757812197
+    second: Job_Blot_10
+  - first:
+      213: 290002841950527572
+    second: Job_Blot_11
+  - first:
+      213: 3568742635264693701
+    second: Job_Blot_12
+  - first:
+      213: -8296725532865863757
+    second: Job_Blot_13
+  - first:
+      213: 8448476966347924890
+    second: Job_Blot_14
+  - first:
+      213: -5380023351567056767
+    second: Job_Blot_15
+  - first:
+      213: 8463997686167217651
+    second: Job_Blot_16
+  - first:
+      213: 3309474379565879870
+    second: Job_Blot_17
+  - first:
+      213: -2499252772215718554
+    second: Job_Blot_18
+  - first:
+      213: -530261210716715613
+    second: Job_Blot_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 540
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Job_Blot_0
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 111
+        width: 1008
+        height: 770
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e82544b4d102b9c0800000000000000
+      internalID: -3913063113162413850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_1
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 881
+        width: 66
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7931b585862813d80800000000000000
+      internalID: -8272687655832317033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_2
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 676
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e3e8ff034cfefe0800000000000000
+      internalID: -1157490864485941739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_3
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 639
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c671af420b9cbcba0800000000000000
+      internalID: -6067534314579814548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_4
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 643
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b9efb198e9c9d20800000000000000
+      internalID: 3286676139790998398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_5
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 636
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9e37d11c58a5560800000000000000
+      internalID: 7303296810203998705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_6
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 604
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aab2137736acb7a0800000000000000
+      internalID: -6360025816669963612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_7
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 617
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f773a2e546e816fa0800000000000000
+      internalID: -5809205482603530369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_8
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 602
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91fcb6e8c9dcda50800000000000000
+      internalID: 6547347415177687454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_9
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 576
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce682bbc59de3970800000000000000
+      internalID: 8736659319445548736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_10
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 586
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12f711b3601927c0800000000000000
+      internalID: -4095724365757812197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_11
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 585
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450a05a5c0c460400800000000000000
+      internalID: 290002841950527572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_12
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 556
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c55ebdc488b68130800000000000000
+      internalID: 3568742635264693701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_13
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 541
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bfdd96f51c1cdc80800000000000000
+      internalID: -8296725532865863757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_14
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 508
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95ec38f9050f3570800000000000000
+      internalID: 8448476966347924890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_15
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 525
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1800a8e24415655b0800000000000000
+      internalID: -5380023351567056767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_16
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 484
+        width: 36
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5a9b72d09267570800000000000000
+      internalID: 8463997686167217651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_17
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 508
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32d743f96d9ded20800000000000000
+      internalID: 3309474379565879870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_18
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 415
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66dfb2468ded05dd0800000000000000
+      internalID: -2499252772215718554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Job_Blot_19
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 395
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5cf010d3224a8f0800000000000000
+      internalID: -530261210716715613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Job_Blot_0: -3913063113162413850
+      Job_Blot_1: -8272687655832317033
+      Job_Blot_10: -4095724365757812197
+      Job_Blot_11: 290002841950527572
+      Job_Blot_12: 3568742635264693701
+      Job_Blot_13: -8296725532865863757
+      Job_Blot_14: 8448476966347924890
+      Job_Blot_15: -5380023351567056767
+      Job_Blot_16: 8463997686167217651
+      Job_Blot_17: 3309474379565879870
+      Job_Blot_18: -2499252772215718554
+      Job_Blot_19: -530261210716715613
+      Job_Blot_2: -1157490864485941739
+      Job_Blot_3: -6067534314579814548
+      Job_Blot_4: 3286676139790998398
+      Job_Blot_5: 7303296810203998705
+      Job_Blot_6: -6360025816669963612
+      Job_Blot_7: -5809205482603530369
+      Job_Blot_8: 6547347415177687454
+      Job_Blot_9: 8736659319445548736
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

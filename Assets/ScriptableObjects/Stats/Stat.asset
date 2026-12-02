@@ -20,3 +20,4 @@ MonoBehaviour:
   energyPerSecondOfWork: 2
   avancementLossPerSecondTired: 0.02
   avancementLossPerUnnaturalDeath: 2
+  distanceToTravelWhileWandering: 5

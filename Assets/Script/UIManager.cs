@@ -26,6 +26,8 @@ public class UIManager : MonoBehaviour
 
     public GraphicRaycaster graphicRaycaster;
     public EventSystem EventSystem;
+
+    [SerializeField] private Animator animator;
      
     [SerializeField] private TextMeshProUGUI DrolleryNameTMP;
     [SerializeField] private TextMeshProUGUI DrolleryEnergyTMP;
@@ -86,7 +88,6 @@ public class UIManager : MonoBehaviour
     public void MakeSelectedPaperPicker()
     {
         SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Glaneuse]);
-        
     }
 
     public void MakeSelectedPigmentCrusher()
@@ -99,14 +100,18 @@ public class UIManager : MonoBehaviour
     {
         DrolleryPanel.SetActive(true);
         DrolleryNameTMP.text = drollery.name;
-        DrolleryEnergyTMP.text = $"{drollery.currentEnergy}/100";
+        DrolleryEnergyTMP.text = $"{Mathf.Floor(drollery.currentEnergy)}/100";
         DrolleryLifeTMP.text = $"{drollery.currentLifetime}/12";
+        string state = drollery.isTired ? "Fatigué" : drollery.currentState.ToString();
+        DrolleryRoleTMP.text = $"{drollery.currentJob.ToString()} - {state}";
         
         DrolleryEnergySlider.value = drollery.currentEnergy / 100f;
         DrolleryLifeSlider.value = drollery.currentLifetime / 12f;
 
+        ActivateAllButtons();
         switch (drollery.currentJob)
         {
+            
             case DrolleryJob.JobType.Glaneuse:
                 PaperPickerButton.interactable = false;
                 break;
@@ -130,7 +135,6 @@ public class UIManager : MonoBehaviour
     public void OnDrolleryDeselect()
     {
         DrolleryPanel.SetActive(false);
-        ActivateAllButtons();
     }
 
     public void DeactivateAllButtons()
@@ -160,6 +164,17 @@ public class UIManager : MonoBehaviour
             PlacementManager.Instance.CurrentObjectInHand = go.GetComponent<Building>();
             
         }
-        
+    }
+
+    private bool _buildPanelOpen;
+    public void BuildPanel()
+    {
+        _buildPanelOpen = !_buildPanelOpen;
+        OpenCloseBuildPanel(_buildPanelOpen);
+    }
+
+    private void OpenCloseBuildPanel(bool b)
+    {
+        animator.SetBool("IsBuilding",b);
     }
 }

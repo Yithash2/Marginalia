@@ -15,6 +15,8 @@ public class InputManager : MonoBehaviour
     public bool Clicked { get; private set; }
     private float _clickCounter = 0;
     public bool Drag { get; private set; }
+
+    public float Scroll => _inputActions.actions["Scroll"].ReadValue<float>();
     private void OnEnable()
     {
         _inputActions.actions["MouseClick"].started += context => { Clicked = true;
