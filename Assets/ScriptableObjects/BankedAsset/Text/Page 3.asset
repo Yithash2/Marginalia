@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 672b4a5506454f7fb0a99e704da15e71, type: 3}
+  m_Name: Page 3
+  m_EditorClassIdentifier: Assembly-CSharp::PageText
+  paragraph1: "Caprices ne furent que l\u2019euph\xE9misme des exigences des dr\xF4leries.
+    Voleuses d\u2019encre, collectionneuses de pigments, elles se d\xE9lect\xE8rent
+    des glyphes si soigneusement trac\xE9s, \xE0 croire que le savoir lui-m\xEAme
+    \xE9tait leur ennemi. Les r\xE9cits se transform\xE8rent en cit\xE9s cacophoniques,
+    et les quelques cr\xE9atures d\u2019encre, en v\xE9ritables tableaux mouvants."
+  paragraph2: "Le Duc s\u2019amusait, comme un roi s\u2019amusait de ses bouffons.
+    L\u2019attitude changeante des dr\xF4leries, entre l\u2019enthousiasme et le
+    dramatique accompagn\xE9e d\u2019une idiotie attachante, incita le Duc \xE0 en
+    dessiner davantage. Donner vie \xE0 une forme n\u2019\xE9tait pas chose facile.
+    Cela ne le d\xE9couragea pas. Ni le savoir, ni la volont\xE9 ne repr\xE9sentaient
+    une barri\xE8re pour lui."

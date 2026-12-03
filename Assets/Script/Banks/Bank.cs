@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Script.Banks
@@ -10,6 +11,8 @@ namespace Script.Banks
         public List<DrollerySounds> SoundBank = new List<DrollerySounds>();
         public List<DrollerySpecies> SpeciesBank = new List<DrollerySpecies>();
         public List<String> NameBank = new List<string>();
+
+        public List<PageText> story = new List<PageText>();
 
         public DrollerySounds GetRandomSound()
         {

@@ -82,6 +82,17 @@ public class UIManager : MonoBehaviour
         LetterTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Letters)} Lettres";
         InkTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Inks)} Encres";
         PigmentTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Pigments)} Pigments";
+
+        if (selected)
+        {
+            DrolleryEnergyTMP.text = $"{Mathf.Floor(selected.currentEnergy)}/100";
+            DrolleryLifeTMP.text = $"{selected.currentLifetime}/12";
+            string state = selected.isTired ? "Fatigué" : selected.currentState.ToString();
+            DrolleryRoleTMP.text = $"{selected.currentJob.ToString()} - {state}";
+        
+            DrolleryEnergySlider.value = selected.currentEnergy / 100f;
+            DrolleryLifeSlider.value = selected.currentLifetime / 12f;
+        }
     }
 
     public void MakeSelectedBuilder()
@@ -105,9 +116,12 @@ public class UIManager : MonoBehaviour
         
     }
 
+    private Drollery selected;
     public void OnNewDrollerySelected(Drollery drollery)
     {
+        selected = drollery;
         DrolleryNameTMP.text = drollery.name;
+        
         DrolleryEnergyTMP.text = $"{Mathf.Floor(drollery.currentEnergy)}/100";
         DrolleryLifeTMP.text = $"{drollery.currentLifetime}/12";
         string state = drollery.isTired ? "Fatigué" : drollery.currentState.ToString();
@@ -144,6 +158,7 @@ public class UIManager : MonoBehaviour
 
     public void OnDrolleryDeselect()
     {
+        selected = null;
         animator.SetBool("DrollerySelected", false);
         //DrolleryPanel.SetActive(false);
     }

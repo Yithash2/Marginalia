@@ -1,7 +1,12 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using Script.Ressource;
+using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
+    
+    private List<PageText> _story;
+    [SerializeField] private LetterFieldRessource[] paragraphs;
     public static TimeManager Instance {
         get; private set;
     }
@@ -19,6 +24,9 @@ public class TimeManager : MonoBehaviour
     private void Start()
     {
         GameManager.Instance.SpawnNewDrollery();
+        _story = GameManager.Instance.TheAmazingDrolleryBank.story;
+        paragraphs[0].ChangeText(_story[CurrentDay%_story.Count].paragraph1);
+        paragraphs[1].ChangeText(_story[CurrentDay%_story.Count].paragraph2);
     }
     
     public int CurrentDay { get; private set; }
@@ -59,6 +67,11 @@ public class TimeManager : MonoBehaviour
             triggeredEndOfDay = false;
             GameManager.Instance.AgeAllDrolleries();
             GameManager.Instance.MakeMostOrAllDrolleryEat();
+
+
+            int max = GameManager.Instance.Avancement >= 80 ? _story.Count : _story.Count-1;
+            paragraphs[0].ChangeText(_story[CurrentDay%max].paragraph1);
+            paragraphs[1].ChangeText(_story[CurrentDay%max].paragraph2);
         }
     }
 

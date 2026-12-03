@@ -12,3 +12,95 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc3773b95d84887a4777c391cd5dd20, type: 3}
   m_Name: Sounds
   m_EditorClassIdentifier: Assembly-CSharp::Script.Banks.DrollerySounds
+  birth:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  death:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  select:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  goToSchool:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  outOfSchool:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  step:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  work:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  chancesToMakeLearnNoise: 0
+  learning:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  stopWorking:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  sleepy:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  eating:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  tired:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1
+  famine:
+    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    loops: 0
+    distance: 10
+    priority: 1
+    canBePlayedWithOtherSound: 0
+    chance: 1

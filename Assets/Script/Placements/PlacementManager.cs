@@ -37,7 +37,6 @@ using Vector3 = UnityEngine.Vector3;
                 var gridCoord = grid.GridToWorld(indexs.x, indexs.y);
                 CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
                 bool b = grid.ValidObjectDirectPlacement(CurrentObjectInHand, out var _); 
-                print(b);
                 if (!b)
                 {
                     CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);

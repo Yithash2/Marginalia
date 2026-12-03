@@ -42,6 +42,9 @@ public class SelectManager : MonoBehaviour
         pos.z = 0;
         transform.position = pos;
 
+        if(results.Count != 0)
+            return;
+        
         if (InputManager.Instance.Clicked)
         {
             var result = Physics2D.OverlapCircle(transform.position, 0.05f, drolleryLayer.value);
@@ -56,11 +59,11 @@ public class SelectManager : MonoBehaviour
                 }
                 
                 Selected = result.GetComponent<Drollery>();
-                Selected.IsPicked = true;
+                Selected.OnSelect();
                 UIManager.Instance.OnNewDrollerySelected(Selected);
 
             }
-            else if(results.Count == 0)
+            else
             {
                 if (Selected)
                 {
@@ -73,7 +76,12 @@ public class SelectManager : MonoBehaviour
         }
         else if(InputManager.Instance.Drag && Selected && Vector2.Distance(Selected.transform.position, transform.position) <= 1)
         {
+            Selected.IsPicked = true;
             Selected.transform.position = transform.position;
+        }
+        else if(Selected)
+        {
+            Selected.IsPicked = false;
         }
     }
 }

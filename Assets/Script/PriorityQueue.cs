@@ -14,6 +14,21 @@ public class PriorityQueue<T>
     {
         public T Obj;
         public float Value;
+
+        public override bool Equals(object obj)
+        {
+            return Equals(obj is Pairing ? (Pairing)obj : default);
+        }
+        
+        public bool Equals(Pairing other)
+        {
+            return other.Obj.Equals(Obj);
+        }
+
+        public override int GetHashCode()
+        {
+            return Obj.GetHashCode();
+        }
     }
     
     private List<Pairing> queue;
@@ -48,6 +63,39 @@ public class PriorityQueue<T>
     public T Peek()
     {
         return queue[0].Obj;
+    }
+
+    public int HasLowerPriority(T value)
+    {
+        var pair = new Pairing();
+        pair.Obj = value;
+        pair.Value = _priority(value);
+        
+        for (int i = 0; i < queue.Count; i++)
+        {
+            if (queue[i].Value < pair.Value)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public void ReplaceAt(int i, T value)
+    {
+        var pair = new Pairing();
+        pair.Obj = value;
+        pair.Value = _priority(value);
+        queue[i] = pair;
+    }
+
+    public void Delete(T value)
+    {
+        var pair = new Pairing();
+        pair.Obj = value;
+        pair.Value = _priority(value);
+        queue.Remove(pair);
     }
 
 

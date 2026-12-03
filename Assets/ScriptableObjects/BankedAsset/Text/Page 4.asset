@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 672b4a5506454f7fb0a99e704da15e71, type: 3}
+  m_Name: Page 4
+  m_EditorClassIdentifier: Assembly-CSharp::PageText
+  paragraph1: "Il porte le visage de chaque homme et chaque femme, et lit la pens\xE9e
+    derri\xE8re chacun d\u2019entre eux. Dantalion feuilleta son livre, comme pour
+    y lire les derni\xE8res pens\xE9es de ses nouveaux captifs, du temps o\xF9 ils
+    \xE9taient humains. Ses dr\xF4leries se complaisaient dans leur idiotie, lib\xE9r\xE9es
+    de tout libre arbitre. Il les aimait, et en voulait toujours plus. Il ferma son
+    livre."
+  paragraph2: "Ses dr\xF4leries l\u2019avertirent d\u2019un futur arrivant. Quelqu\u2019un
+    de curieux, dont la prosp\xE9rit\xE9 des autres importait plus que la sienne.
+    Cher lecteur, je vous remercie pour votre d\xE9vouement. Le lien qui vous unit
+    \xE0 eux comme \xE0 moi n\u2019a jamais \xE9t\xE9 aussi fort. C\u2019est avec
+    certitude que j\u2019affirme que ce nouveau monde saura vous plaire.\r\n \r\nBienvenue
+    \xE0 toi, dr\xF4lerie."

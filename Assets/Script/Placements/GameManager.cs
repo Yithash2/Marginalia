@@ -186,7 +186,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        RessourceManager.Instance.Letters -= numberFed * 3;
+        RessourceManager.Instance.Letters -= numberFed;
     }
 
     public void AgeAllDrolleries()

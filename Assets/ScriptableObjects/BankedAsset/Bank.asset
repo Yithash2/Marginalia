@@ -57,3 +57,8 @@ MonoBehaviour:
   - Chrisabelle
   - "Jos\xE9phandre"
   - Rosembert
+  story:
+  - {fileID: 11400000, guid: 7c720edb04b1f44439a65b89a492e442, type: 2}
+  - {fileID: 11400000, guid: f2be4e32155ae7f4f8e00323c9f83497, type: 2}
+  - {fileID: 11400000, guid: ecb73347d7b759e4fa9a03f620491a6b, type: 2}
+  - {fileID: 11400000, guid: 36ea2923dd55aa54b9b7092a0e950096, type: 2}

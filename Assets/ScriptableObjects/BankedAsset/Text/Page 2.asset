@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 672b4a5506454f7fb0a99e704da15e71, type: 3}
+  m_Name: Page 2
+  m_EditorClassIdentifier: Assembly-CSharp::PageText
+  paragraph1: "Cependant, le Duc se surprit \xE0 poursuivre ses dessins. \xC9tait-ce
+    l\u2019imperfection de ses traits qui lui apportait ce sentiment de renouveau
+    ou bien la nature m\xEAme de ses cr\xE9ations ? Il ne se sentait pas combl\xE9,
+    mais la monotonie se faisait petite face au cirque qui l\u2019accueillait pour
+    sa \xE9ni\xE8me lecture. Son livre, autrefois complet, fut rempli \xE0 nouveau."
+  paragraph2: "Peu de temps s\u2019\xE9coula avant que l\u2019ennui ne regagne l\u2019esprit
+    du Duc. L\u2019impr\xE9visible \xE9tait devenu pr\xE9visible, et sa soif de complexit\xE9
+    ne fut pas \xE9tanch\xE9e. Ses dessins lui semblaient ridicules dans leur simplicit\xE9,
+    jusqu\u2019au jour o\xF9 il r\xE9alisa l\u2019impossible. Il donna vie \xE0 ses
+    dessins. Plus impossible encore, le Duc ria. Il nomma ses cr\xE9atures \u201Cdr\xF4leries\u201D."
