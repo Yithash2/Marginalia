@@ -4,6 +4,8 @@ using UnityEngine;
 
 public abstract class Building : MonoBehaviour
 {
+
+    public SpriteRenderer renderer;
     public enum BuildingType
     {
         Sleep, Learn, Garden, Library, Miniature
@@ -11,6 +13,16 @@ public abstract class Building : MonoBehaviour
     public BuildingType type{
         get;
         protected set;
+    }
+
+    public void InvalidPlacement(bool value)
+    {
+        renderer.material.SetInt("_invalid", value ? 1 : 0);
+    }
+
+    public void CanBePlaced(bool value)
+    {
+        renderer.material.SetInt("_canBePlaced", value ? 1 : 0);
     }
 
     public int NumberOfMaxPlaces
@@ -50,6 +62,7 @@ public abstract class Building : MonoBehaviour
     public void Place(PlacementGrid grid)
     {
         bool hasBeenPlaced = grid.PlaceObject(this);
+        print(hasBeenPlaced);
 
         if (hasBeenPlaced)
         {
@@ -62,16 +75,19 @@ public abstract class Building : MonoBehaviour
     
     private void Update()
     {
-        Ability();
+        if(Placed)
+            Ability();
 
         if (IsGettingPlaced && numberOfBuilderBuilding > 0)
         {
             _completion += Time.deltaTime / ((RessourcesNeeded.BuilderNeeded + 1) - numberOfBuilderBuilding);
+            renderer.material.SetFloat("_avancement", _completion/TimeToConstruct);
             if (_completion >= TimeToConstruct)
             {
                 IsGettingPlaced = false;
                 Placed = true;
                 GameManager.Instance.AddBuilding(this);
+                renderer.material.SetInt("_placed", 1);
                 PlacedEffect();
             }
         }

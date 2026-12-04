@@ -110,11 +110,11 @@ public class RessourceManager : MonoBehaviour
         }
     }
 
-    public void AddRessource(DrolleryJob.Gain amount)
+    public void AddRessource(DrolleryJob.Gain amount, bool time = true)
     {
-        Letters += amount.Letter * Time.deltaTime;
-        Inks += amount.Ink * Time.deltaTime;
-        Pigments += amount.Pigment * Time.deltaTime;
+        Letters += amount.Letter * (time ? Time.deltaTime : 1);
+        Inks += amount.Ink * (time ? Time.deltaTime : 1);
+        Pigments += amount.Pigment * (time ? Time.deltaTime : 1);
     }
 
 

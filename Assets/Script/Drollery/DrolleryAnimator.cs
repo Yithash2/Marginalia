@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using Script.Banks;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -20,6 +22,11 @@ public class DrolleryAnimator : MonoBehaviour
 
     private Drollery _drollery;
 
+    [SerializeField] private SpriteRenderer bodySpriteRenderer;
+    [SerializeField] private SpriteRenderer jobIndicator;
+    [SerializeField] private SpriteRenderer  tiredIndicator;
+    [SerializeField] private Sprite[] jobSprite;
+    [SerializeField] private TextMeshPro nameTMP;
     private bool _hasRequestedChange = true;
     public void ChangeState(AnimatorState newState)
     {
@@ -65,6 +72,12 @@ public class DrolleryAnimator : MonoBehaviour
                 _animationState = AnimationState.ended;
                 break;
         }
+
+        bodySpriteRenderer.sortingOrder = -Mathf.FloorToInt(transform.position.y);
+        jobIndicator.sortingOrder = -Mathf.FloorToInt(transform.position.y) + 1;
+        tiredIndicator.sortingOrder = -Mathf.FloorToInt(transform.position.y) + 1;
+        nameTMP.sortingOrder = -Mathf.FloorToInt(transform.position.y) + 2;
+
     }
 
     private void ChangeAnimation(AnimatorState newState)
@@ -111,5 +124,33 @@ public class DrolleryAnimator : MonoBehaviour
     {
         _magnitude = magnitudeCurve.Evaluate(speed/GameManager.Instance.GlobalStatistics.drolerySpeed + GameManager.Instance.GlobalStatistics.randomSpeedOffsetRange.y) * 0.4f;
     }
+
+    public void IsVisible(bool active)
+    {
+        bodySpriteRenderer.enabled = active;
+        jobIndicator.enabled = active;
+        tiredIndicator.enabled = active;
+    }
+
+    public void IsTired(bool isTired)
+    {
+        tiredIndicator.gameObject.SetActive(isTired);
+    }
+
+    public void ChangeSprite(DrollerySpecies species)
+    {
+        bodySpriteRenderer.sprite = species.Sprite;
+    }
+
+    public void ChangeJob(DrolleryJob.JobType type)
+    {
+        jobIndicator.sprite = jobSprite[(int)type];
+    }
+
+    public void Flip(bool right)
+    {
+        transform.localScale = new Vector3(right ? -1 :1, 1, 1);
+    }
+    
 }
 

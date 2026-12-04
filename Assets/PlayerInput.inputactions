@@ -27,7 +27,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "MouseRightClick",
+                    "name": "RightClick",
                     "type": "Button",
                     "id": "0b9280ca-f30a-4778-a913-0615cb3abe21",
                     "expectedControlType": "",
@@ -77,7 +77,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MouseRightClick",
+                    "action": "RightClick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

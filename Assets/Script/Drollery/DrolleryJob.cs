@@ -24,16 +24,22 @@ public struct DrolleryJob
     [System.Serializable]
     public struct Gain
     {
-        public int Letter;
-        public int Ink;
-        public int Pigment;
+        public float Letter;
+        public float Ink;
+        public float Pigment;
 
-        public Gain(int letter, int ink, int pigment)
+        public Gain(float letter, float ink, float pigment)
         {
             Letter = letter;
             Ink = ink;
             Pigment = pigment;
         }
+
+        public static Gain operator *(Gain left, float right) =>
+            new (left.Letter * right, left.Ink * right, left.Pigment * right);
+        
+        public static Gain operator /(Gain left, float right) =>
+            new (left.Letter / right, left.Ink / right, left.Pigment / right);
     }
     public Gain GainPerCycle;
 

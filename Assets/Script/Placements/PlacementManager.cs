@@ -40,16 +40,19 @@ using Vector3 = UnityEngine.Vector3;
                 if (!b)
                 {
                     CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
-                    //Dire que c'est pas possible de poser
+                    CurrentObjectInHand.InvalidPlacement(true);
                 }
                 else
                 {
+                    CurrentObjectInHand.InvalidPlacement(false);
+                    
+                    CurrentObjectInHand.CanBePlaced(true);
                     CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
-
-                    if (InputManager.Instance.Clicked && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
+                    //print(GameManager.Instance.CanAddBuilding(CurrentObjectInHand));
+                    if (InputManager.Instance.LeftClick && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
                     {
+                        CurrentObjectInHand.CanBePlaced(false);
                         CurrentObjectInHand.Place(grid);
-                        print(CurrentObjectInHand.type);
                         GameManager.Instance.IsBuilding = false;
                         CurrentObjectInHand = null;
                     } 
@@ -59,6 +62,15 @@ using Vector3 = UnityEngine.Vector3;
             else
             {
                 CurrentObjectInHand.transform.position = center;
+                CurrentObjectInHand.InvalidPlacement(true);
+            }
+            
+            
+            if (InputManager.Instance.RightClick)
+            {
+                Destroy(CurrentObjectInHand.gameObject);
+                CurrentObjectInHand = null;
+                GameManager.Instance.IsBuilding = false;
             }
         }
 

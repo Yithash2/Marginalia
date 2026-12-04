@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 802080618523316870}
   - component: {fileID: 4280561524003672895}
   - component: {fileID: 5933255579477154477}
+  - component: {fileID: 5156325285597289941}
   m_Layer: 0
   m_Name: Lettrine
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 536.4, y: 623, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -60,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 17c1d8ea44733bf4cbf53fd72ed51a88, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -79,11 +80,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -530738847
+  m_SortingLayer: -1
+  m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8d29fe9c5e3c3ec4499ed03fd81d983a, type: 3}
   m_Color: {r: 0.7735849, g: 0.7692061, b: 0.7692061, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,6 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 631b02584de64ea8951cc11727883a1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Placements.Habitation
+  renderer: {fileID: 802080618523316870}
   PlacesDisponible: 0
   numberOfBuilderBuilding: 0
   RessourcesNeeded:
@@ -152,11 +154,50 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2.3703704, y: 1.3333334}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &5156325285597289941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7974933137989256171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f6e8cbb38997e42b122818d01aa503, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  letters:
+  - {fileID: 21300000, guid: 8d29fe9c5e3c3ec4499ed03fd81d983a, type: 3}
+  - {fileID: 21300000, guid: 82323588ea7176a41ab350996496fb7e, type: 3}
+  - {fileID: 21300000, guid: bb55c4c655ef58a4cbf104f8e641d202, type: 3}
+  - {fileID: 21300000, guid: e4bb32c9557554b4b8ce6ce6718bd8d3, type: 3}
+  - {fileID: 21300000, guid: 2644b13727a7afc45965b4a036f482d0, type: 3}
+  - {fileID: 21300000, guid: 4cca660ab4593f840b4673e4407742e6, type: 3}
+  - {fileID: 21300000, guid: 49e5a20ca245d43488d8aa951267b346, type: 3}
+  - {fileID: 21300000, guid: 790c75c941aa7344687a068f595896d5, type: 3}
+  - {fileID: 21300000, guid: 05aa32b353311f547ae845c38436642a, type: 3}
+  - {fileID: 21300000, guid: 97ba3c6207addb746b6c66fd308f37b4, type: 3}
+  - {fileID: 21300000, guid: fc85207b786115a468b37273e41f432d, type: 3}
+  - {fileID: 21300000, guid: 55fc84c9b669f2d42909ee3e157e7904, type: 3}
+  - {fileID: 21300000, guid: ef50440a7cb7ba14c83daac214d2461d, type: 3}
+  - {fileID: 21300000, guid: 045778463ca26e440a1b67f2279be276, type: 3}
+  - {fileID: 21300000, guid: c5ea9e7e061d1714183979fdaead7c30, type: 3}
+  - {fileID: 21300000, guid: eeee6c5cf902e8f43ba0ff8bbb1b8f01, type: 3}
+  - {fileID: 21300000, guid: 537f522cc407899469d9dbb21e9d50d3, type: 3}
+  - {fileID: 21300000, guid: fe7ce9bcaaad6044fb251dc5cca79fc6, type: 3}
+  - {fileID: 21300000, guid: 70b29cce71094bd4aa9bd2e5cc30cf95, type: 3}
+  - {fileID: 21300000, guid: 9e66b85648fa20148b014814300b9d1f, type: 3}
+  - {fileID: 21300000, guid: 8d5c61df1188a45489f7171aeb3358e9, type: 3}
+  - {fileID: 21300000, guid: de2ccfbba37c94545a3b66341437610e, type: 3}
+  - {fileID: 21300000, guid: 3c7b7036cd92eeb469b8e1f59edf6ff2, type: 3}
+  - {fileID: 21300000, guid: 88f06e6ffacc0a24ba145a1a51540af5, type: 3}
+  - {fileID: 21300000, guid: 5bae9d839f3a9a1418cc1c026360eda5, type: 3}
+  renderer: {fileID: 802080618523316870}

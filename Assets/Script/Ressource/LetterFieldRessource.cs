@@ -16,11 +16,9 @@ namespace Script.Ressource
 
         public void ReplaceLetter(int i)
         {
-            print($"{tmpField.text[i]} : {i}");
             var text = tmpField.text.ToCharArray();
             text[i] = ' ';
             tmpField.text = new string(text);
-            print($"{tmpField.text[i]} : {i}");
         }
 
         public void ChangeText(string newText)

@@ -24,6 +24,8 @@ public class UIManager : MonoBehaviour
     
     [SerializeField] private GameObject DrolleryPanel;
 
+    [SerializeField] private HoverText hoverText;
+
     public GraphicRaycaster graphicRaycaster;
     public EventSystem EventSystem;
 
@@ -63,6 +65,24 @@ public class UIManager : MonoBehaviour
     }
     
     [SerializeField] private List<TimeScale> timeScaleButton;
+
+
+    public Action OnTransitionMiddle;
+    public void ChangeDayTransition()
+    {
+        animator.SetTrigger("Transition");
+    }
+
+    public void TransitionMiddle()
+    {
+        OnTransitionMiddle.Invoke();
+    }
+
+    public Action OnTransitionEnd;
+    public void TransitionEnd()
+    {
+        OnTransitionEnd.Invoke();
+    }
     
 
     public void Update()
@@ -74,7 +94,7 @@ public class UIManager : MonoBehaviour
         }
 
         AvancementSlider.value = GameManager.Instance.Avancement / 100;
-        AvancementTMP.text = $"Enlumuminiure {GameManager.Instance.Avancement}%";
+        AvancementTMP.text = $"Enlumuminiure {Mathf.Floor(GameManager.Instance.Avancement)}%";
 
         DayTMP.text = $"Jour {TimeManager.Instance.CurrentDay}";
         DaySlider.value = TimeManager.Instance.DayCompletion();
@@ -85,14 +105,59 @@ public class UIManager : MonoBehaviour
 
         if (selected)
         {
-            DrolleryEnergyTMP.text = $"{Mathf.Floor(selected.currentEnergy)}/100";
-            DrolleryLifeTMP.text = $"{selected.currentLifetime}/12";
-            string state = selected.isTired ? "Fatigué" : selected.currentState.ToString();
-            DrolleryRoleTMP.text = $"{selected.currentJob.ToString()} - {state}";
-        
-            DrolleryEnergySlider.value = selected.currentEnergy / 100f;
-            DrolleryLifeSlider.value = selected.currentLifetime / 12f;
+            UpdateSelected();
         }
+    }
+
+    
+    public void SetHoverText(string textName, string text)
+    {
+        if(!hoverText.IsActive)
+            hoverText.Active( textName, text);
+    }
+
+    public void DisableHoverText()
+    {
+        hoverText.Disable();
+    }
+
+    public void UpdateSelected()
+    {
+        DrolleryEnergyTMP.text = $"{Mathf.Floor(selected.currentEnergy)}/100";
+        DrolleryLifeTMP.text = $"{selected.currentLifetime}/12";
+        string state = selected.CurrentState.ToString();
+        DrolleryRoleTMP.text = $"{selected.currentJob.ToString()} - {state}";
+        
+        DrolleryEnergySlider.value = selected.currentEnergy / 100f;
+        DrolleryLifeSlider.value = selected.currentLifetime / 12f;
+        
+        ActivateAllButtons();
+        switch (selected.currentJob)
+        {
+            
+            case DrolleryJob.JobType.Glaneuse:
+                PaperPickerButton.interactable = false;
+                break;
+            case DrolleryJob.JobType.Encreuse :
+                InkMakerButton.interactable = false;
+                break;
+            case DrolleryJob.JobType.Broyeuse :
+                PigmentCrusherButton.interactable = false;
+                break;
+            case DrolleryJob.JobType.Enlumineuse :
+                BuilderButton.interactable = false;
+                break;
+        }
+
+        if (!GameManager.Instance.HasSchoolAvailable())
+        {
+            DeactivateAllButtons();
+        }
+    }
+
+    public void SetGeneralVolume(float value)
+    {
+        
     }
 
     public void MakeSelectedBuilder()
@@ -121,37 +186,8 @@ public class UIManager : MonoBehaviour
     {
         selected = drollery;
         DrolleryNameTMP.text = drollery.name;
-        
-        DrolleryEnergyTMP.text = $"{Mathf.Floor(drollery.currentEnergy)}/100";
-        DrolleryLifeTMP.text = $"{drollery.currentLifetime}/12";
-        string state = drollery.isTired ? "Fatigué" : drollery.currentState.ToString();
-        DrolleryRoleTMP.text = $"{drollery.currentJob.ToString()} - {state}";
-        
-        DrolleryEnergySlider.value = drollery.currentEnergy / 100f;
-        DrolleryLifeSlider.value = drollery.currentLifetime / 12f;
 
-        ActivateAllButtons();
-        switch (drollery.currentJob)
-        {
-            
-            case DrolleryJob.JobType.Glaneuse:
-                PaperPickerButton.interactable = false;
-                break;
-            case DrolleryJob.JobType.Encreuse :
-                InkMakerButton.interactable = false;
-                break;
-            case DrolleryJob.JobType.Broyeuse :
-                PigmentCrusherButton.interactable = false;
-                break;
-            case DrolleryJob.JobType.Enlumineuse :
-                BuilderButton.interactable = false;
-                break;
-        }
-
-        if (!GameManager.Instance.hasSchool)
-        {
-            DeactivateAllButtons();
-        }
+        UpdateSelected();
         
         animator.SetBool("DrollerySelected", true);
     }

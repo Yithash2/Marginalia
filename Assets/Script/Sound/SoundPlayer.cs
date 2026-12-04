@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -7,6 +8,7 @@ public class SoundPlayer : MonoBehaviour
     private Sound? _currentSoundPlaying;
     private float _counter;
     private AudioSource _source;
+    [SerializeField] private GameObject sourcePrefab;
 
     private void OnValidate()
     {
@@ -28,37 +30,46 @@ public class SoundPlayer : MonoBehaviour
             ChangeSound(sound);
             return;
         }
-        
-        if ((bool)_currentSoundPlaying?.canBePlayedWithOtherSound)
+
+        if (_currentSoundPlaying?.priority <= sound.priority)
         {
-            var newSource = new AudioSource();
-            if(SoundManager.Instance.CanPlaySound(_source))
-                Play(newSource, sound);
-            
-            Destroy(_source, sound.clip.length);
+            ChangeSound(sound);
         }
-        else
+        else if( (bool)_currentSoundPlaying?.canBePlayedWithOtherSound)
         {
-            if (_currentSoundPlaying?.priority < sound.priority)
+            var go = Instantiate(sourcePrefab, transform.position, Quaternion.identity);
+            if (SoundManager.Instance.CanPlaySound(sound.priority))
             {
-                ChangeSound(sound);
+                var newSource = go.GetComponent<AudioSource>();
+                Play(newSource, sound);
+                StartCoroutine(DestroyIn(newSource, newSource.clip.length));
             }
+
         }
+        
+    }
+
+    private IEnumerator DestroyIn(AudioSource source, float t)
+    {
+        yield return new WaitForSeconds(t);
+        Destroy(source.gameObject);
     }
 
     private void Play(AudioSource source, Sound newSound)
     {
-        SoundManager.Instance.PlaySound(_source);
-        _source.clip = newSound.clip;
-        _source.maxDistance = newSound.distance;
-        _source.priority = newSound.priority;
-        _source.Play();
+        SoundManager.Instance.PlaySound(source);
+        source.clip = newSound.clip;
+        source.loop = newSound.loops;
+        source.maxDistance = newSound.distance;
+        source.priority = newSound.priority;
+        source.volume = newSound.volume;
+        source.Play();
     }
 
     private void ChangeSound(Sound newSound)
     {
         
-        if(!SoundManager.Instance.CanPlaySound(_source))
+        if(!SoundManager.Instance.CanPlaySound(_source.priority))
             return;
             
         if (_source.isPlaying)
@@ -74,8 +85,11 @@ public class SoundPlayer : MonoBehaviour
         else _counter = -1;
     }
 
-    private void StopPlaying()
+    public void StopPlaying()
     {
+        if(!_source)return;
+        if(_currentSoundPlaying == null) return;
+        
         _source.Stop();
         _currentSoundPlaying = null;
         SoundManager.Instance.DeleteSound(_source);

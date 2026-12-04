@@ -48,9 +48,11 @@ namespace Placements
          public bool ValidObjectDirectPlacement(Building obj, out List<Node> used)
          {
              used = new List<Node>();
-             
+
              if (!InBound(obj.transform.position))
+             {
                  return false;
+             }
              
              var min = obj.collider.bounds.min;
              var max = obj.collider.bounds.max;
@@ -99,7 +101,7 @@ namespace Placements
          
          private bool InBound(Vector2 position)
          {
-             return Bound1.x < position.x && Bound2.x > position.x && Bound1.y < position.y && Bound2.y > position.y;
+             return position.x > Bound1.x && position.x < Bound2.x && Bound1.y < position.y && Bound2.y > position.y;
          }
 
          private void OnValidate()
@@ -113,11 +115,14 @@ namespace Placements
 
          private void OnDrawGizmos()
          {
-             Gizmos.color = Color.blue;
+             if (_grid == null) return;
+             
              for(int i = 0; i < size.x; i++)
              for (int j = 0; j < size.y; j++)
              {
-                 Gizmos.DrawWireCube(GridToWorld(i,j), new Vector3(SnapAmount,SnapAmount,0));
+                 Gizmos.color = _grid[i,j].Blocked ? Color.brown : Color.blue;
+                 
+                 Gizmos.DrawWireCube(GridToWorld(i,j), new Vector3(SnapAmount,SnapAmount,_grid[i,j].Blocked ? 1 : 0));
              }
          }
      }   

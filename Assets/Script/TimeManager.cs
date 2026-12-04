@@ -27,14 +27,18 @@ public class TimeManager : MonoBehaviour
         _story = GameManager.Instance.TheAmazingDrolleryBank.story;
         paragraphs[0].ChangeText(_story[CurrentDay%_story.Count].paragraph1);
         paragraphs[1].ChangeText(_story[CurrentDay%_story.Count].paragraph2);
+
+        UIManager.Instance.OnTransitionEnd += () => _isEndingDay = false;
+        UIManager.Instance.OnTransitionMiddle += ChangeText;
     }
     
     public int CurrentDay { get; private set; }
 
     public float secondsInADay = 60;
     public float endOfdayTime = 50;
-    
-    public bool triggeredEndOfDay;
+
+    private bool _isEndingDay = false; 
+
     
     [SerializeField, ReadOnly]
     private float _counter = 0;
@@ -44,6 +48,8 @@ public class TimeManager : MonoBehaviour
 
     private void Update()
     {
+        if (_isEndingDay) return;
+        
         _counter += Time.deltaTime;
 
         /*if (_counter >= endOfdayTime && !triggeredEndOfDay)
@@ -51,8 +57,9 @@ public class TimeManager : MonoBehaviour
             triggeredEndOfDay = true;
             GameManager.Instance.MakeEveryDrolleryTired();
         }*/
-
-        _spawnCounter += Time.deltaTime;
+        
+        
+            _spawnCounter += Time.deltaTime;
         if (_spawnCounter >= timeToSpawnNew)
         {
             _spawnCounter = 0;
@@ -62,17 +69,21 @@ public class TimeManager : MonoBehaviour
         
         if (_counter >= secondsInADay)
         {
+            _isEndingDay = true;
             _counter = 0;
-            CurrentDay++;
-            triggeredEndOfDay = false;
-            GameManager.Instance.AgeAllDrolleries();
-            GameManager.Instance.MakeMostOrAllDrolleryEat();
-
-
-            int max = GameManager.Instance.Avancement >= 80 ? _story.Count : _story.Count-1;
-            paragraphs[0].ChangeText(_story[CurrentDay%max].paragraph1);
-            paragraphs[1].ChangeText(_story[CurrentDay%max].paragraph2);
+            UIManager.Instance.ChangeDayTransition();
         }
+    }
+
+    private void ChangeText()
+    {
+        CurrentDay++;
+        
+        GameManager.Instance.AgeAllDrolleries();
+        GameManager.Instance.MakeMostOrAllDrolleryEat();
+        int max = GameManager.Instance.Avancement >= 80 ? _story.Count : _story.Count-1;
+        paragraphs[0].ChangeText(_story[CurrentDay%max].paragraph1);
+        paragraphs[1].ChangeText(_story[CurrentDay%max].paragraph2);
     }
 
     public float DayCompletion()

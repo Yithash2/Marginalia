@@ -13,94 +13,185 @@ MonoBehaviour:
   m_Name: Sounds
   m_EditorClassIdentifier: Assembly-CSharp::Script.Banks.DrollerySounds
   birth:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 0ecc6fe3acc4f924f8994a97df913e33, type: 3}
+    - {fileID: 8300000, guid: 23a8bf71a2e3bcf4b8bd34dbff6dd21f, type: 3}
+    - {fileID: 8300000, guid: 6840d6a4aae883b49b10105595638a2b, type: 3}
+    - {fileID: 8300000, guid: 31dbb1ac030a3754f9908d71b20d4d76, type: 3}
+    - {fileID: 8300000, guid: f07c1a2ea5e443f48a5aa914e7e79b05, type: 3}
+    - {fileID: 8300000, guid: 54044a11e4677094296bcb0ef6cc9f0c, type: 3}
+    - {fileID: 8300000, guid: 38203e44d6a1c5c43b99136b034dc262, type: 3}
+    - {fileID: 8300000, guid: a6cbaeac036eeab4792a810ddcde976e, type: 3}
+    - {fileID: 8300000, guid: 8087a5919310bd94cbe95495f8b8c380, type: 3}
     loops: 0
-    distance: 10
-    priority: 1
+    distance: 50
+    priority: 3
     canBePlayedWithOtherSound: 0
-    chance: 1
+    chance: 0.513
+    volume: 0.35
   death:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 344fb222dd33d4f429547d7486f7a3b6, type: 3}
+    - {fileID: 8300000, guid: 298fe2b9f4375c94981dad701dcc16dd, type: 3}
+    - {fileID: 8300000, guid: 54723eaa2b1ee5942a89c49b26c9bd87, type: 3}
+    - {fileID: 8300000, guid: 843a63a6580725f45b2c70e462a4155c, type: 3}
+    - {fileID: 8300000, guid: 948944c788191044c8fbc4390d091912, type: 3}
     loops: 0
-    distance: 10
-    priority: 1
+    distance: 50
+    priority: 3
     canBePlayedWithOtherSound: 0
     chance: 1
+    volume: 0.742
   select:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 5a4de5e71a5792540a4ce3676b21876b, type: 3}
+    - {fileID: 8300000, guid: 0e57affd34d6a55409b07b72bc322156, type: 3}
+    - {fileID: 8300000, guid: 558f0f47548782541b7b8d88e97a89e9, type: 3}
+    - {fileID: 8300000, guid: ac9fc9900c9d46e4d90d3b865b83e9e2, type: 3}
+    - {fileID: 8300000, guid: 7056065f828c9f04e86b05b908ff843d, type: 3}
+    - {fileID: 8300000, guid: 1537d6a1bdd15bf49b3e05c3b0031281, type: 3}
+    - {fileID: 8300000, guid: c9ec46029067ebf49983e8c1b440acc3, type: 3}
+    - {fileID: 8300000, guid: bb89d4016b2de2845a82d1eb6918f4c1, type: 3}
     loops: 0
-    distance: 10
+    distance: 20
     priority: 1
-    canBePlayedWithOtherSound: 0
-    chance: 1
+    canBePlayedWithOtherSound: 1
+    chance: 0.221
+    volume: 0
   goToSchool:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 8318f86a42f19d8408ba415f89bb85fe, type: 3}
+    - {fileID: 8300000, guid: 681e50ef1cfde2542a397f2f2d800b02, type: 3}
+    - {fileID: 8300000, guid: da6607a786c4886419e907ee2da7c5fc, type: 3}
+    - {fileID: 8300000, guid: fa3568a0efd5de141aa54f6a777040bc, type: 3}
+    - {fileID: 8300000, guid: d6ab34522aac09341907fada468b2a75, type: 3}
     loops: 0
-    distance: 10
+    distance: 50
     priority: 1
     canBePlayedWithOtherSound: 0
-    chance: 1
+    chance: 0.342
+    volume: 0.446
   outOfSchool:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 8ff5a24a21d3fa342bc518b26b68f066, type: 3}
+    - {fileID: 8300000, guid: ea9a8b8b36c66c247b223ba629a67fd4, type: 3}
+    - {fileID: 8300000, guid: 732f819658a7b5d4fa88051c44c46b78, type: 3}
+    - {fileID: 8300000, guid: 5667758ba297d66479ef6b0dc4f02ece, type: 3}
+    - {fileID: 8300000, guid: 5007d95201301124797a787528b1fb05, type: 3}
     loops: 0
-    distance: 10
+    distance: 50
     priority: 1
     canBePlayedWithOtherSound: 0
-    chance: 1
+    chance: 0.775
+    volume: 0.433
   step:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips: []
     loops: 0
-    distance: 10
+    distance: 2
     priority: 1
     canBePlayedWithOtherSound: 0
     chance: 1
+    volume: 0
   work:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
-    loops: 0
+    clips:
+    - {fileID: 8300000, guid: c7357f5b3ad3a984d8c459e0b70247e3, type: 3}
+    - {fileID: 8300000, guid: c477960f0ecb10b4db38bcfe70bebeda, type: 3}
+    - {fileID: 8300000, guid: a39cd5155ce762648ba45b27af127f5e, type: 3}
+    - {fileID: 8300000, guid: 71bedf94339b3c3479c247cefd497c6c, type: 3}
+    - {fileID: 8300000, guid: 2af8525c08ef9054c81b86279100dd22, type: 3}
+    - {fileID: 8300000, guid: 8beb0a6305356254f956e67b04d73845, type: 3}
+    - {fileID: 8300000, guid: 6a0bcf6afefcb7042a54ae2dfdaf97b2, type: 3}
+    - {fileID: 8300000, guid: bdf7124c961681d40ac9bc91687be789, type: 3}
+    - {fileID: 8300000, guid: 205198338b1070c40810faafa92644dd, type: 3}
+    loops: 1
     distance: 10
-    priority: 1
-    canBePlayedWithOtherSound: 0
-    chance: 1
-  chancesToMakeLearnNoise: 0
+    priority: 2
+    canBePlayedWithOtherSound: 1
+    chance: 0.517
+    volume: 0.129
   learning:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
-    loops: 0
-    distance: 10
-    priority: 1
-    canBePlayedWithOtherSound: 0
-    chance: 1
+    clips:
+    - {fileID: 8300000, guid: 029d865b46de9f4408344f60d68fe55d, type: 3}
+    - {fileID: 8300000, guid: b37b2db53c1eb3340b6e300c2d517cf1, type: 3}
+    - {fileID: 8300000, guid: a5f61a3ebf663104990ef465e2da177d, type: 3}
+    - {fileID: 8300000, guid: 1dd64fa8caf7bee4e8d53185b675ed79, type: 3}
+    - {fileID: 8300000, guid: 29ed884c238f51247b99c90992430cd3, type: 3}
+    - {fileID: 8300000, guid: e03aff4cee830bd4d9b63884d0a0533e, type: 3}
+    loops: 1
+    distance: 20
+    priority: 2
+    canBePlayedWithOtherSound: 1
+    chance: 0.317
+    volume: 0.196
   stopWorking:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 8ff5a24a21d3fa342bc518b26b68f066, type: 3}
+    - {fileID: 8300000, guid: ea9a8b8b36c66c247b223ba629a67fd4, type: 3}
+    - {fileID: 8300000, guid: 732f819658a7b5d4fa88051c44c46b78, type: 3}
+    - {fileID: 8300000, guid: 5667758ba297d66479ef6b0dc4f02ece, type: 3}
+    - {fileID: 8300000, guid: 5007d95201301124797a787528b1fb05, type: 3}
     loops: 0
-    distance: 10
+    distance: 40
     priority: 1
     canBePlayedWithOtherSound: 0
     chance: 1
+    volume: 0.354
   sleepy:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
-    loops: 0
-    distance: 10
+    clips:
+    - {fileID: 8300000, guid: d4ae71a7c340c494b9086ee47f1072e0, type: 3}
+    - {fileID: 8300000, guid: e700ddb7cb1a82a42b7ae34720db5c47, type: 3}
+    - {fileID: 8300000, guid: edcc2c058ff83884b9212a28134762f0, type: 3}
+    - {fileID: 8300000, guid: 0c707b797380ea342ab48b9e5e6d9074, type: 3}
+    - {fileID: 8300000, guid: 0b58210a083fb5c48a708d129a02b8f3, type: 3}
+    - {fileID: 8300000, guid: 8bbf26cad4be442489a8fa36f7030016, type: 3}
+    loops: 1
+    distance: 20
     priority: 1
     canBePlayedWithOtherSound: 0
-    chance: 1
+    chance: 0.6
+    volume: 0.183
   eating:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 38fe024de8579a24280cee1d562383c2, type: 3}
+    - {fileID: 8300000, guid: 80f2e4ba3f62f674997c1489f09acd0b, type: 3}
+    - {fileID: 8300000, guid: a9f07c2367d059546b795c38c449b99e, type: 3}
+    - {fileID: 8300000, guid: 2af760f1f65ba40419f67518a2c4f699, type: 3}
+    - {fileID: 8300000, guid: 8f0d1fa777283ff45b9ef45174ecb898, type: 3}
     loops: 0
-    distance: 10
+    distance: 60
     priority: 1
     canBePlayedWithOtherSound: 0
-    chance: 1
+    chance: 0.37
+    volume: 0.254
   tired:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
-    loops: 0
+    clips:
+    - {fileID: 8300000, guid: e219fb6f23a2c2849b3b0bddd87f6939, type: 3}
+    - {fileID: 8300000, guid: 61e09192c0ec64d4ba9d6b03514a85d4, type: 3}
+    - {fileID: 8300000, guid: 4695d6eb1700fdb48a819b2ea769f0da, type: 3}
+    - {fileID: 8300000, guid: 6ab702b05df0bfd44b114c736acdf445, type: 3}
+    - {fileID: 8300000, guid: bad62b443e253fb42afc58420d42ebfa, type: 3}
+    - {fileID: 8300000, guid: 1d3231cde9bae604798b1fc6530abe96, type: 3}
+    - {fileID: 8300000, guid: d8b74bc160e1e484bab852349ff7a10a, type: 3}
+    - {fileID: 8300000, guid: 745648ee7aa34e4418becc53718bfda7, type: 3}
+    - {fileID: 8300000, guid: 5f97fdcdf9dad944db16fe8fde7dca31, type: 3}
+    - {fileID: 8300000, guid: 02451a5e5a3b4ac4cad4cda673fcffd2, type: 3}
+    - {fileID: 8300000, guid: 1f5d26d63f052f6448c4be6ecd46822d, type: 3}
+    loops: 1
     distance: 10
     priority: 1
-    canBePlayedWithOtherSound: 0
-    chance: 1
+    canBePlayedWithOtherSound: 1
+    chance: 0.646
+    volume: 0.225
   famine:
-    clip: {fileID: 8300000, guid: 737b07e6244d37747a8d7e9d44ef7901, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 344fb222dd33d4f429547d7486f7a3b6, type: 3}
+    - {fileID: 8300000, guid: 298fe2b9f4375c94981dad701dcc16dd, type: 3}
+    - {fileID: 8300000, guid: 54723eaa2b1ee5942a89c49b26c9bd87, type: 3}
+    - {fileID: 8300000, guid: 843a63a6580725f45b2c70e462a4155c, type: 3}
+    - {fileID: 8300000, guid: 948944c788191044c8fbc4390d091912, type: 3}
     loops: 0
-    distance: 10
-    priority: 1
+    distance: 70
+    priority: 4
     canBePlayedWithOtherSound: 0
     chance: 1
+    volume: 0.813

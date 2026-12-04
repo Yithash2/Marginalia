@@ -20,4 +20,9 @@ public class DrolleryStat : ScriptableObject
     
     public float drolerySpeed = 5f;
     public Vector2 randomSpeedOffsetRange = new Vector2(-2f, 3f);
+    public float droleryAccel = 2f;
+    public Vector2 randomAccelOffsetRange = new Vector2(-0.5f, 1f);
+
+    public Vector2 randomSizeRange = new Vector2(0.3f, 1.1f);
+    
 }

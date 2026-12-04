@@ -64,16 +64,12 @@ public class PriorityQueue<T>
     {
         return queue[0].Obj;
     }
-
-    public int HasLowerPriority(T value)
+    
+    public int HasLowerPriority(float priority)
     {
-        var pair = new Pairing();
-        pair.Obj = value;
-        pair.Value = _priority(value);
-        
         for (int i = 0; i < queue.Count; i++)
         {
-            if (queue[i].Value < pair.Value)
+            if (queue[i].Value < priority)
             {
                 return i;
             }

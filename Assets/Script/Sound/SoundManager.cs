@@ -9,7 +9,7 @@ public class SoundManager : MonoBehaviour
     }
 
     [SerializeField] private int maxNumberOfSoundPlaying;
-    private PriorityQueue<AudioSource> queue = new PriorityQueue<AudioSource>(s => s.priority);
+    private PriorityQueue<AudioSource> _queue;
 
     [SerializeField] private float maxHearingDistance;
 
@@ -21,35 +21,42 @@ public class SoundManager : MonoBehaviour
         }
 
         Instance = this;
+
+        _queue = new PriorityQueue<AudioSource>(s=>priority(s));
+    }
+
+    private float priority(AudioSource s)
+    {
+        return s.priority;
     }
 
     public bool PlaySound(AudioSource value)
     {
-        if (queue.Count >= maxNumberOfSoundPlaying)
+        if (_queue.Count >= maxNumberOfSoundPlaying)
         {
-            int i = queue.HasLowerPriority(value);
+            int i = _queue.HasLowerPriority(priority(value));
             if (i == -1)
             {
                 return false;
             }
-            queue.ReplaceAt(i,value);
+            _queue.ReplaceAt(i,value);
             return true;
             
         }
-        queue.Add(value);
+        _queue.Add(value);
         return true;
     }
 
     public void DeleteSound(AudioSource player)
     {
-        queue.Delete(player);
+        _queue.Delete(player);
     }
 
-    public bool CanPlaySound(AudioSource value)
+    public bool CanPlaySound(float value)
     {
-        if (queue.Count >= maxNumberOfSoundPlaying)
+        if (_queue.Count >= maxNumberOfSoundPlaying)
         {
-            int i = queue.HasLowerPriority(value);
+            int i = _queue.HasLowerPriority(value);
             if (i == -1)
             {
                 return false;

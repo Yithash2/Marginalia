@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using Random = System.Random;
 
 [CreateAssetMenu(fileName = "Sounds", menuName = "DrolleryBanks/Sounds", order = 1)]
 public class DrollerySounds : ScriptableObject
@@ -11,7 +12,6 @@ public class DrollerySounds : ScriptableObject
     public Sound outOfSchool;
     public Sound step;
     public Sound work;
-    [Range(0,1)]public float chancesToMakeLearnNoise;
     public Sound learning;
     public Sound stopWorking;
     public Sound sleepy;
@@ -25,10 +25,13 @@ public class DrollerySounds : ScriptableObject
 [Serializable]
 public struct Sound
 {
-    public AudioClip clip;
+    public AudioClip[] clips;
     public bool loops;
     public float distance;
     public int priority;
     public bool canBePlayedWithOtherSound;
     [Range(0,1)] public float chance;
+    [Range(0,1)] public float volume;
+
+    public AudioClip clip => clips[UnityEngine.Random.Range(0, clips.Length)];
 }

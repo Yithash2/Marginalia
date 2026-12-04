@@ -21,3 +21,7 @@ MonoBehaviour:
   avancementLossPerSecondTired: 0.02
   avancementLossPerUnnaturalDeath: 2
   distanceToTravelWhileWandering: 5
+  randomOfsrtWanderingDistance: {x: -1, y: 1.5}
+  drolerySpeed: 5
+  randomSpeedOffsetRange: {x: -2, y: 3}
+  randomSizeRange: {x: 0.5, y: 1.1}

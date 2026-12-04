@@ -1,14 +1,19 @@
 ﻿using System;
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using Script.Banks;
+using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; protected set; }
 
+    [SerializeField] private int WinScene;
+    [SerializeField] private int LoseScene;
+    
     private List<Building> _buildingPlaces;
     private PriorityQueue<Building> _buildingsUnderConstruction;
     public int NumberOfGarden { get; private set; }
@@ -16,8 +21,11 @@ public class GameManager : MonoBehaviour
     private List<Drollery> _drolleries;
     public int NumberOfBuilders;
 
+    [ReadOnly]
     public float currentMultPagePicker = 1;
+    [ReadOnly]
     public float currentMultInkMakers = 1;
+    [ReadOnly]
     public float currentMultPigmentCrusher = 1;
 
     public bool hasSchool;
@@ -45,12 +53,20 @@ public class GameManager : MonoBehaviour
         _drolleries = new List<Drollery>();
     }
     
-    public void SetTextTransparency(Vector2 position, float distance)
+    public void SetTextTransparency(Vector2 position, float distance, Drollery selected)
     {
         foreach (var drollery in _drolleries)
         {
-            var d = Vector2.Distance(position, drollery.transform.position);
-            drollery.TextTransparency(Mathf.Pow(d/distance,2));
+            if (selected == drollery)
+            {
+                drollery.TextTransparency(0);
+            }
+            else
+            {
+                var d = Vector2.Distance(position, drollery.transform.position);
+                drollery.TextTransparency(Mathf.Pow(d/distance,2));
+            }
+            
         }
     }
 
@@ -62,7 +78,7 @@ public class GameManager : MonoBehaviour
                 return false;
         }
 
-        return NumberOfBuilders <= build.RessourcesNeeded.BuilderNeeded;
+        return NumberOfBuilders >= build.RessourcesNeeded.BuilderNeeded;
     }
 
     public void AddBuilding(Building build)
@@ -119,11 +135,35 @@ public class GameManager : MonoBehaviour
         if (Avancement >= 100)
         {
             Avancement = 100;
+            StartCoroutine(OnWin());
         }
         else
         {
             Avancement += value;
         }
+    }
+
+    private IEnumerator OnWin()
+    {
+        for (float t = 0; t <= 2f; t += Time.deltaTime)
+        {
+            yield return new WaitForEndOfFrame();
+            Avancement = 100;
+
+            yield return 0;
+        }
+        SceneManager.LoadScene(WinScene);
+    }
+    
+    private IEnumerator OnLose()
+    {
+        for (float t = 0; t <= 1f; t += Time.deltaTime)
+        {
+            yield return new WaitForEndOfFrame();
+
+            yield return 0;
+        }
+        SceneManager.LoadScene(LoseScene);
     }
 
     public void RemoveAvancement(float value)
@@ -160,22 +200,8 @@ public class GameManager : MonoBehaviour
         return closest;
     }
 
-    public void MakeEveryDrolleryTired()
-    {
-        foreach (var drollery in _drolleries)
-        {
-            drollery.isTired = true;
-            drollery.currentEnergy = 0;
-        }
-    }
-
     public void MakeMostOrAllDrolleryEat()
     {
-        if (RessourceManager.Instance.Letters == 0) {
-            //TODO : You Lose
-            return;
-        }
-
         var numberFed = Mathf.Min(_drolleries.Count*3, RessourceManager.Instance.Letters);
         if (RessourceManager.Instance.Letters < _drolleries.Count*3) {
             var difference = _drolleries.Count*3 - RessourceManager.Instance.Letters;
@@ -187,6 +213,11 @@ public class GameManager : MonoBehaviour
         }
 
         RessourceManager.Instance.Letters -= numberFed;
+
+        foreach (var drollery in _drolleries)
+        {
+            drollery.PlayEating();
+        }
     }
 
     public void AgeAllDrolleries()
@@ -214,13 +245,31 @@ public class GameManager : MonoBehaviour
         _drolleries.Add(drollery);
     }
 
+    public void UpdateRole(DrolleryJob.JobType oldJob, DrolleryJob.JobType newJob)
+    {
+        if (oldJob == DrolleryJob.JobType.Enlumineuse && newJob != DrolleryJob.JobType.Enlumineuse)
+        {
+            NumberOfBuilders--;
+        }else if (newJob == DrolleryJob.JobType.Enlumineuse && oldJob != DrolleryJob.JobType.Enlumineuse)
+        {
+            NumberOfBuilders++;
+        }
+    }
+
     public void RemoveDrollery(Drollery drollery)
     {
         if (drollery.currentJob == DrolleryJob.JobType.Enlumineuse)
             NumberOfBuilders--;
         
         _drolleries.Remove(drollery);
+
+        if (_drolleries.Count == 0)
+        {
+            StartCoroutine(OnLose());
+        }
     }
+    
+    
 
     public float CurrentJobMult(Drollery drollery)
     {
@@ -235,5 +284,20 @@ public class GameManager : MonoBehaviour
             default:
                 return 1;
         }
+    }
+
+    public bool HasSchoolAvailable()
+    {
+        if (!hasSchool) return false;
+        
+        foreach (var build in _buildingPlaces)
+        {
+            if (build.type == Building.BuildingType.Learn)
+            {
+                if (build.CanGetIn()) return true;
+            }
+        }
+
+        return false;
     }
 }
