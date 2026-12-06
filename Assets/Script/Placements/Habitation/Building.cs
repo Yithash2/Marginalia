@@ -62,7 +62,6 @@ public abstract class Building : MonoBehaviour
     public void Place(PlacementGrid grid)
     {
         bool hasBeenPlaced = grid.PlaceObject(this);
-        print(hasBeenPlaced);
 
         if (hasBeenPlaced)
         {
@@ -75,12 +74,9 @@ public abstract class Building : MonoBehaviour
     
     private void Update()
     {
-        if(Placed)
-            Ability();
-
         if (IsGettingPlaced && numberOfBuilderBuilding > 0)
         {
-            _completion += Time.deltaTime / ((RessourcesNeeded.BuilderNeeded + 1) - numberOfBuilderBuilding);
+            _completion += Time.deltaTime / ((-numberOfBuilderBuilding + RessourcesNeeded.BuilderNeeded)+ 1 );
             renderer.material.SetFloat("_avancement", _completion/TimeToConstruct);
             if (_completion >= TimeToConstruct)
             {
@@ -90,7 +86,12 @@ public abstract class Building : MonoBehaviour
                 renderer.material.SetInt("_placed", 1);
                 PlacedEffect();
             }
+            
+           
         }
+        
+        if(Placed)
+            Ability();
     }
 
     private void OnValidate()
@@ -101,6 +102,11 @@ public abstract class Building : MonoBehaviour
     public bool CanGetIn()
     {
         return NumberOfMaxPlaces <= 0 || PlacesDisponible < NumberOfMaxPlaces;
+    }
+
+    public bool CanWorkOnIt()
+    {
+        return numberOfBuilderBuilding < RessourcesNeeded.BuilderNeeded;
     }
 }
 

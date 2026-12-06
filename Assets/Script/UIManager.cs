@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -50,12 +52,18 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI LetterTMP;
     [SerializeField] private TextMeshProUGUI InkTMP;
     [SerializeField] private TextMeshProUGUI PigmentTMP;
+    [SerializeField] private TextMeshProUGUI DrolleryCountTMP;
 
     [SerializeField] private TextMeshProUGUI AvancementTMP;
     [SerializeField] private Slider AvancementSlider;
     
     [SerializeField] private TextMeshProUGUI DayTMP;
     [SerializeField] private Slider DaySlider;
+
+	[SerializeField] private AudioMixer audioMixer;
+    [SerializeField] private AudioMixerGroup masterVolume;
+    [SerializeField] private AudioMixerGroup sfxVolume;
+    [SerializeField] private AudioMixerGroup musicVolume;
 
     [Serializable]
     private struct TimeScale
@@ -102,11 +110,22 @@ public class UIManager : MonoBehaviour
         LetterTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Letters)} Lettres";
         InkTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Inks)} Encres";
         PigmentTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Pigments)} Pigments";
+        DrolleryCountTMP.text = $"{GameManager.Instance.DrolleryCount} Drôleries";
 
         if (selected)
         {
             UpdateSelected();
         }
+    }
+
+    public void Quit()
+    {
+        Application.Quit();
+    }
+
+    public void Reset()
+    {
+        SceneManager.LoadScene(0);
     }
 
     
@@ -157,7 +176,18 @@ public class UIManager : MonoBehaviour
 
     public void SetGeneralVolume(float value)
     {
+        audioMixer.SetFloat("MasterVolume", Mathf.Log10(value)*20);
+    }
+    
+    public void SetSFXVolume(float value)
+    {
+        audioMixer.SetFloat("SFXVolume", Mathf.Log10(value)*20);
         
+    }
+        
+    public void SetMusicVolume(float value)
+    {
+        audioMixer.SetFloat("MusicVolume", Mathf.Log10(value)*20);
     }
 
     public void MakeSelectedBuilder()

@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 5cc0b8798cdee9f48897558fe8c5a430, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -146,6 +146,7 @@ MonoBehaviour:
   isInitial: 0
   sound: {fileID: 0}
   source: {fileID: 2276599919339058095}
+  jobParticle: {fileID: 4600097172781873018, guid: f600e38baf4701348a7163bda63a7ce3, type: 3}
   currentJob: 0
   job:
     type: 0
@@ -470,7 +471,7 @@ AudioSource:
   m_GameObject: {fileID: 3608692407334660176}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 2335741621699571865, guid: 07653f3ececa45742849157a2c251aa4, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -651,7 +652,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 5cc0b8798cdee9f48897558fe8c5a430, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

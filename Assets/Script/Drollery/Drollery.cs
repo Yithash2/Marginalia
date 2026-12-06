@@ -18,8 +18,12 @@ public class Drollery : MonoBehaviour
     public DrollerySounds sound;
     [SerializeField] private SoundPlayer source;
 
-    [Header("Job")]
+    [Header("Job")] [SerializeField] private GameObject jobParticle;
+    
+    [Space(20)]
+    
     public DrolleryJob.JobType currentJob;
+    
     
     [ReadOnly, NoName] public DrolleryJob job;
     
@@ -37,9 +41,9 @@ public class Drollery : MonoBehaviour
 
 
     [Header("State")]
-    [ReadOnly] private DrolleryState currentState = DrolleryState.Ready;
+    [SerializeField,ReadOnly] private DrolleryState currentState = DrolleryState.Ready;
 
-    [field: ReadOnly] public DrolleryVisibleState CurrentState { get; private set; } = DrolleryVisibleState.Ennui;
+    [field: ReadOnly,SerializeField] public DrolleryVisibleState CurrentState { get; private set; } = DrolleryVisibleState.Ennui;
     private bool _tryingToSleep;
     private bool _isDying;
 
@@ -119,17 +123,20 @@ public class Drollery : MonoBehaviour
             return;
         }
         
+        
+        
         switch (currentState)
         {
             case DrolleryState.Travelling :
                 Travel();
                 break;
             case DrolleryState.Ready :
+               
                 if (CurrentState == DrolleryVisibleState.Fatiguée)
                 {
+                    if(_tryingToSleep) return;
                     FindNewPlaceToTravel();
                     currentState = DrolleryState.Erring;
-                    CurrentState = DrolleryVisibleState.Ennui;
                 }else if (currentJob == DrolleryJob.JobType.None)
                 {
                     FindNewPlaceToTravel();
@@ -225,7 +232,7 @@ public class Drollery : MonoBehaviour
     public void Build()
     {
         var build = GameManager.Instance.WorkOnNextBuild();
-        if(build)
+        if(build && build.CanWorkOnIt())
             StartCoroutine(BuildCoroutine(build));
         else
         {
@@ -243,11 +250,21 @@ public class Drollery : MonoBehaviour
         
         while (currentState != DrolleryState.Waiting)
         {
+            if (!build.CanWorkOnIt())
+            {
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
             yield return 0;
         }
         
         for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=Time.deltaTime)
         {
+            if (!build.CanWorkOnIt())
+            {
+                currentState = DrolleryState.Ready;
+                yield break;
+            }
             yield return 0;
         }
 
@@ -334,15 +351,18 @@ public class Drollery : MonoBehaviour
             {
                 currentEnergy -= GameManager.Instance.GlobalStatistics.energyPerSecondOfWork * Time.deltaTime;
                 
+                ressourceCounter += Time.deltaTime;
+                
+                
                 if (currentJob == DrolleryJob.JobType.Glaneuse)
                 {
 
-                    ressourceCounter += Time.deltaTime;
                     
                     if(ressourceCounter >= 5)
                     {
                         RessourceManager.Instance.UnSubscribeRessource(currentJob, index.Item1, index.Item2);
                         RessourceManager.Instance.AddRessource(job.GainPerCycle * GameManager.Instance.CurrentJobMult(this) / job.cycle, false);
+                        Instantiate(jobParticle,transform.position, jobParticle.transform.rotation); 
                         currentState = DrolleryState.Ready;
                         yield break;
                     }
@@ -350,6 +370,11 @@ public class Drollery : MonoBehaviour
                 else
                 {
                     RessourceManager.Instance.AddRessource(job.GainPerCycle * GameManager.Instance.CurrentJobMult(this) / job.cycle);
+                    if (ressourceCounter >= job.cycle)
+                    {
+                        ressourceCounter = 0;
+                        Instantiate(jobParticle,transform.position, jobParticle.transform.rotation); 
+                    }
                 }
             }
             source.StopPlaying();
@@ -364,18 +389,21 @@ public class Drollery : MonoBehaviour
     public void TryToGoSleep()
     {
         Building appartCity =
-            GameManager.Instance.TryFindClosestBuilding(transform.position, Building.BuildingType.Sleep);
+            GameManager.Instance.TryFindBuilding(Building.BuildingType.Sleep);
         
         if (appartCity)
         {
+            print("FFFFFFFf");
             _tryingToSleep = true;
             appartCity.PlacesDisponible++;
+            currentState = DrolleryState.Travelling;
             StartCoroutine(SleepCoroutine(appartCity));
         }
     }
 
     private IEnumerator SleepCoroutine(Building appartCity)
     {
+        print(appartCity.transform.position);
         currentState = DrolleryState.Travelling;
         _targetPlace = appartCity.transform.position;
         
@@ -386,13 +414,13 @@ public class Drollery : MonoBehaviour
                 appartCity.PlacesDisponible--;
                 yield break;
             }
+            currentState = DrolleryState.Travelling;
+            _targetPlace = appartCity.transform.position;
+            print(transform.position);
             
             yield return 0;
         }
         
-        
-        CurrentState = DrolleryVisibleState.Dors;
-
         for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToWait; t+=Time.deltaTime)
         {
             if (_isDying)
@@ -405,6 +433,8 @@ public class Drollery : MonoBehaviour
         }
         
         _animator.IsVisible(false);
+        CurrentState = DrolleryVisibleState.Dors;
+        
 
         source.PlaySound(sound.sleepy);
         for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeSleeping; t+=Time.deltaTime)
@@ -426,6 +456,7 @@ public class Drollery : MonoBehaviour
         appartCity.PlacesDisponible--;
         _animator.IsTired(false);
         currentState = DrolleryState.Ready;
+        CurrentState = DrolleryVisibleState.Ennui;
         _tryingToSleep = false;
 
     }
@@ -485,7 +516,7 @@ public class Drollery : MonoBehaviour
     {
         source.PlaySound(sound.goToSchool);
         currentState = DrolleryState.Travelling;
-        var school = GameManager.Instance.TryFindClosestBuilding(transform.position, Building.BuildingType.Learn)!;
+        var school = GameManager.Instance.TryFindBuilding(Building.BuildingType.Learn)!;
         _targetPlace = school.transform.position;
 
         while (currentState != DrolleryState.Waiting)
@@ -546,6 +577,12 @@ public class Drollery : MonoBehaviour
     public void OnSelect()
     {
         source.PlaySound(sound.select);
+        _animator.OnSelected(true);
+    }
+
+    public void OnDeselect()
+    {
+        _animator.OnSelected(false);
     }
 
     public void Age()

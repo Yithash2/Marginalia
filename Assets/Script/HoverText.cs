@@ -11,6 +11,8 @@ public class HoverText : MonoBehaviour
 
     [SerializeField] private GameObject panel;
 
+    [SerializeField] private Camera cam;
+
     public bool IsActive => panel.activeSelf;
     
     public void Active(string name, string text)
@@ -31,7 +33,7 @@ public class HoverText : MonoBehaviour
     private void Update()
     {
         RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform,
-            InputManager.Instance.MousePos, null, out Vector2 localPoint);
+            InputManager.Instance.MousePos, cam, out Vector2 localPoint);
         transform.localPosition = localPoint;
     }
 }

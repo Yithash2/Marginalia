@@ -26,8 +26,6 @@ public class SelectManager : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance.IsBuilding) return;
-        
         var pos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePos);
         
         var eventData = new PointerEventData(UIManager.Instance.EventSystem);
@@ -41,6 +39,8 @@ public class SelectManager : MonoBehaviour
         
         pos.z = 0;
         transform.position = pos;
+        
+        if (GameManager.Instance.IsBuilding) return;
 
         if(results.Count != 0)
             return;
@@ -55,6 +55,7 @@ public class SelectManager : MonoBehaviour
                 
                 if (Selected)
                 {
+                    Selected.OnDeselect();
                     Selected.IsPicked = false;
                     UIManager.Instance.OnDrolleryDeselect();
                 }
@@ -68,6 +69,7 @@ public class SelectManager : MonoBehaviour
             {
                 if (Selected)
                 {
+                    Selected.OnDeselect();
                     Selected.IsPicked = false;
                     Selected = null;
                     UIManager.Instance.OnDrolleryDeselect();
@@ -75,7 +77,7 @@ public class SelectManager : MonoBehaviour
                 
             }
         }
-        else if(InputManager.Instance.Drag && Selected && Vector2.Distance(Selected.transform.position, transform.position) <= 1 && Selected.IsPickable())
+        else if(InputManager.Instance.Drag && Selected && Vector2.Distance(Selected.transform.position, transform.position) <= 5 && Selected.IsPickable())
         {
             Selected.IsPicked = true;
             Selected.transform.position = transform.position;

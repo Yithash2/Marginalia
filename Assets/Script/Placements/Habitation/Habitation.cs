@@ -7,7 +7,7 @@ namespace Placements
         [SerializeField] private float timeNeed = 10;
         private void Awake()
         {
-            NumberOfMaxPlaces = 2;
+            NumberOfMaxPlaces = 1;
             type = BuildingType.Sleep;
             TimeToConstruct = timeNeed;
         }

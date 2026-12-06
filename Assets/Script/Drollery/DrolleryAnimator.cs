@@ -80,6 +80,12 @@ public class DrolleryAnimator : MonoBehaviour
 
     }
 
+    public void OnSelected(bool value)
+    {
+        bodySpriteRenderer.material.SetInt("_selected", value ? 1 : 0);
+        jobIndicator.material.SetInt("_selected", value ? 1 : 0);
+    }
+
     private void ChangeAnimation(AnimatorState newState)
     {
         switch (newState)

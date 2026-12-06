@@ -55,6 +55,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _avancement: 0
+    - _canBePlaced: 0
     - _invalid: 0
     - _placed: 0
     m_Colors:

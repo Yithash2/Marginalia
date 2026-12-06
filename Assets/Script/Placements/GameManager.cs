@@ -35,6 +35,8 @@ public class GameManager : MonoBehaviour
 
     public Bank TheAmazingDrolleryBank;
     public DrolleryStat GlobalStatistics;
+
+    [SerializeField] private SpriteRenderer circleMaterial;
     
     public bool IsBuilding;
     private void Awake()
@@ -128,7 +130,7 @@ public class GameManager : MonoBehaviour
         }
     }
     
-    public void AddToAvancement(float value)
+    public void AddAvancement(float value)
     {
         value = value < 0 ? 0 : (value > 100) ? 100 : value;
 
@@ -141,6 +143,8 @@ public class GameManager : MonoBehaviour
         {
             Avancement += value;
         }
+        
+        circleMaterial.material.SetFloat("_progression", Avancement/100);
     }
 
     private IEnumerator OnWin()
@@ -178,26 +182,24 @@ public class GameManager : MonoBehaviour
         {
             Avancement -= value;
         }
+        circleMaterial.material.SetFloat("_progression", Avancement/100);
     }
 
     [CanBeNull]
-    public Building TryFindClosestBuilding(Vector3 position, Building.BuildingType type)
+    public Building TryFindBuilding(Building.BuildingType type)
     {
-        Building closest = null;
-        float distance = -1;
         foreach (var build in _buildingPlaces)
         {
             if (build.type == type)
             {
-                if (build.CanGetIn()&& build.Placed && (Vector2.Distance(position, build.transform.position) < distance || distance < 0))
+                if (build.CanGetIn() && build.Placed)
                 {
-                    distance = Vector2.Distance(position, build.transform.position);
-                    closest = build;
+                    return build;
                 }
             }
         }
 
-        return closest;
+        return null;
     }
 
     public void MakeMostOrAllDrolleryEat()
@@ -268,8 +270,6 @@ public class GameManager : MonoBehaviour
             StartCoroutine(OnLose());
         }
     }
-    
-    
 
     public float CurrentJobMult(Drollery drollery)
     {
@@ -300,4 +300,6 @@ public class GameManager : MonoBehaviour
 
         return false;
     }
+
+    public int DrolleryCount => _drolleries.Count;
 }

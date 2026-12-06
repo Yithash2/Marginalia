@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 5bbfad3edfedcff4ab5123ccc2ef4eb4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -810227635300421447
+    second: writings_0
+  - first:
+      213: -3473179954401348612
+    second: writings_1
+  - first:
+      213: -1819323046015742146
+    second: writings_2
+  - first:
+      213: -8839809256995268574
+    second: writings_3
+  - first:
+      213: -2856694636235747558
+    second: writings_4
+  - first:
+      213: -1073908088687346326
+    second: writings_5
+  - first:
+      213: 1681196131307832859
+    second: writings_6
+  - first:
+      213: 5863113486406828033
+    second: writings_7
+  - first:
+      213: -3502203880972307019
+    second: writings_8
+  - first:
+      213: -5284603774327088398
+    second: writings_9
+  - first:
+      213: -1258505730153184991
+    second: writings_10
+  - first:
+      213: 5920529990439328446
+    second: writings_11
+  - first:
+      213: -57137455770112337
+    second: writings_12
+  - first:
+      213: 7633678576888640444
+    second: writings_13
+  - first:
+      213: -8675192588729890135
+    second: writings_14
+  - first:
+      213: 4521720809551030810
+    second: writings_15
+  - first:
+      213: 111084283907279790
+    second: writings_16
+  - first:
+      213: -6886202935198401954
+    second: writings_17
+  - first:
+      213: 7698134820706399339
+    second: writings_18
+  - first:
+      213: -6242651221396327801
+    second: writings_19
+  - first:
+      213: -4207844556598756037
+    second: writings_20
+  - first:
+      213: 1936450251789983471
+    second: writings_21
+  - first:
+      213: 5772933855632974902
+    second: writings_22
+  - first:
+      213: -4556138281172351935
+    second: writings_23
+  - first:
+      213: -4769320506575976856
+    second: writings_24
+  - first:
+      213: -707939979912905806
+    second: writings_25
+  - first:
+      213: 5033029099762379419
+    second: writings_26
+  - first:
+      213: -5694964096747551795
+    second: writings_27
+  - first:
+      213: 8278008173498732576
+    second: writings_28
+  - first:
+      213: -4495561228953405545
+    second: writings_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 2024
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: writings_0
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 54
+        width: 1675
+        height: 1936
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0b6ba224e71c4f0800000000000000
+      internalID: -810227635300421447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_1
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1034
+        width: 124
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf376e0bb39cccfc0800000000000000
+      internalID: -3473179954401348612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 879
+        width: 125
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fcc8e245770c6e0800000000000000
+      internalID: -1819323046015742146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_3
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 692
+        width: 166
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228569ae050b25580800000000000000
+      internalID: -8839809256995268574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_4
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1185
+        width: 165
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1f876f1d5bfa58d0800000000000000
+      internalID: -2856694636235747558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_5
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 518
+        width: 165
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d3f5c7846b811f0800000000000000
+      internalID: -1073908088687346326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_6
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 1353
+        width: 164
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b164d5c59fec45710800000000000000
+      internalID: 1681196131307832859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_7
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 1483
+        width: 188
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100c41bd6a6fd5150800000000000000
+      internalID: 5863113486406828033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_8
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 370
+        width: 181
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5b6af202ca56fc0800000000000000
+      internalID: -3502203880972307019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_9
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 1645
+        width: 126
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa9b84cdd059a6b0800000000000000
+      internalID: -5284603774327088398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_10
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 276
+        width: 127
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1210d6ec4b3e88ee0800000000000000
+      internalID: -1258505730153184991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_11
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 1710
+        width: 132
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebade2278a2f92250800000000000000
+      internalID: 5920529990439328446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_12
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 215
+        width: 128
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faee37569c1053ff0800000000000000
+      internalID: -57137455770112337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_13
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 144
+        width: 184
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3f4f0883640f960800000000000000
+      internalID: 7633678576888640444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_14
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 1739
+        width: 184
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa47aebd468b9780800000000000000
+      internalID: -8675192588729890135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_15
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 121
+        width: 168
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1ae7c28e1160ce30800000000000000
+      internalID: 4521720809551030810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_16
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 145
+        width: 184
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab0c625196aa8100800000000000000
+      internalID: 111084283907279790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_17
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 1737
+        width: 184
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a3f344aea4f60a0800000000000000
+      internalID: -6886202935198401954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_18
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 1707
+        width: 125
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b64354d35d445da60800000000000000
+      internalID: 7698134820706399339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_19
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 212
+        width: 125
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78273040ac5ad59a0800000000000000
+      internalID: -6242651221396327801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_20
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1639
+        width: 127
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3dbedd7babba95c0800000000000000
+      internalID: -4207844556598756037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_21
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 274
+        width: 121
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee58278e37afda10800000000000000
+      internalID: 1936450251789983471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_22
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 528
+        width: 446
+        height: 1149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63464d061c49d1050800000000000000
+      internalID: 5772933855632974902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_23
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 363
+        width: 187
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144c92b6f5855c0c0800000000000000
+      internalID: -4556138281172351935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_24
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 374
+        width: 172
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8668d89a448ffcdb0800000000000000
+      internalID: -4769320506575976856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_25
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 1354
+        width: 164
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bb7efec654ec26f0800000000000000
+      internalID: -707939979912905806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_26
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 689
+        width: 158
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a6a83dc49e8d540800000000000000
+      internalID: 5033029099762379419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_27
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 1185
+        width: 180
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc342c4c35c67f0b0800000000000000
+      internalID: -5694964096747551795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_28
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 1036
+        width: 128
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0201c25339461e270800000000000000
+      internalID: 8278008173498732576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: writings_29
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 881
+        width: 121
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797b63a71ee8c91c0800000000000000
+      internalID: -4495561228953405545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      writings_0: -810227635300421447
+      writings_1: -3473179954401348612
+      writings_10: -1258505730153184991
+      writings_11: 5920529990439328446
+      writings_12: -57137455770112337
+      writings_13: 7633678576888640444
+      writings_14: -8675192588729890135
+      writings_15: 4521720809551030810
+      writings_16: 111084283907279790
+      writings_17: -6886202935198401954
+      writings_18: 7698134820706399339
+      writings_19: -6242651221396327801
+      writings_2: -1819323046015742146
+      writings_20: -4207844556598756037
+      writings_21: 1936450251789983471
+      writings_22: 5772933855632974902
+      writings_23: -4556138281172351935
+      writings_24: -4769320506575976856
+      writings_25: -707939979912905806
+      writings_26: 5033029099762379419
+      writings_27: -5694964096747551795
+      writings_28: 8278008173498732576
+      writings_29: -4495561228953405545
+      writings_3: -8839809256995268574
+      writings_4: -2856694636235747558
+      writings_5: -1073908088687346326
+      writings_6: 1681196131307832859
+      writings_7: 5863113486406828033
+      writings_8: -3502203880972307019
+      writings_9: -5284603774327088398
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

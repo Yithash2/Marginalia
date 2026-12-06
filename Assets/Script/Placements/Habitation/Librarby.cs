@@ -13,6 +13,7 @@ public class Librarby : Building
 
     public override void Ability()
     {
-        GameManager.Instance.AddToAvancement(amountGiven * Time.deltaTime);
+        print("ZZZZZZ");
+        GameManager.Instance.AddAvancement(amountGiven * Time.deltaTime);
     }
 }

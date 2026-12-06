@@ -28,7 +28,7 @@ MonoBehaviour:
     priority: 3
     canBePlayedWithOtherSound: 0
     chance: 0.513
-    volume: 0.35
+    volume: 0.83
   death:
     clips:
     - {fileID: 8300000, guid: 344fb222dd33d4f429547d7486f7a3b6, type: 3}
@@ -57,7 +57,7 @@ MonoBehaviour:
     priority: 1
     canBePlayedWithOtherSound: 1
     chance: 0.221
-    volume: 0
+    volume: 0.751
   goToSchool:
     clips:
     - {fileID: 8300000, guid: 8318f86a42f19d8408ba415f89bb85fe, type: 3}
@@ -70,7 +70,7 @@ MonoBehaviour:
     priority: 1
     canBePlayedWithOtherSound: 0
     chance: 0.342
-    volume: 0.446
+    volume: 0.73
   outOfSchool:
     clips:
     - {fileID: 8300000, guid: 8ff5a24a21d3fa342bc518b26b68f066, type: 3}
@@ -83,7 +83,7 @@ MonoBehaviour:
     priority: 1
     canBePlayedWithOtherSound: 0
     chance: 0.775
-    volume: 0.433
+    volume: 1
   step:
     clips: []
     loops: 0
@@ -108,7 +108,7 @@ MonoBehaviour:
     priority: 2
     canBePlayedWithOtherSound: 1
     chance: 0.517
-    volume: 0.129
+    volume: 0.332
   learning:
     clips:
     - {fileID: 8300000, guid: 029d865b46de9f4408344f60d68fe55d, type: 3}
@@ -135,7 +135,7 @@ MonoBehaviour:
     priority: 1
     canBePlayedWithOtherSound: 0
     chance: 1
-    volume: 0.354
+    volume: 0.967
   sleepy:
     clips:
     - {fileID: 8300000, guid: d4ae71a7c340c494b9086ee47f1072e0, type: 3}
@@ -148,8 +148,8 @@ MonoBehaviour:
     distance: 20
     priority: 1
     canBePlayedWithOtherSound: 0
-    chance: 0.6
-    volume: 0.183
+    chance: 0.349
+    volume: 0.398
   eating:
     clips:
     - {fileID: 8300000, guid: 38fe024de8579a24280cee1d562383c2, type: 3}
@@ -161,8 +161,8 @@ MonoBehaviour:
     distance: 60
     priority: 1
     canBePlayedWithOtherSound: 0
-    chance: 0.37
-    volume: 0.254
+    chance: 0.49
+    volume: 0.635
   tired:
     clips:
     - {fileID: 8300000, guid: e219fb6f23a2c2849b3b0bddd87f6939, type: 3}
@@ -181,7 +181,7 @@ MonoBehaviour:
     priority: 1
     canBePlayedWithOtherSound: 1
     chance: 0.646
-    volume: 0.225
+    volume: 0.793
   famine:
     clips:
     - {fileID: 8300000, guid: 344fb222dd33d4f429547d7486f7a3b6, type: 3}
