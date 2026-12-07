@@ -6,29 +6,19 @@ using UnityEngine.UI;
 
 public class SelectManager : MonoBehaviour
 {
-    public static SelectManager Instance{
-        get;
-        protected set;
-    }
     public Drollery Selected { get; private set; }
 
     public LayerMask drolleryLayer;
-    public LayerMask groundLayer;
-    private void Awake()
-    {
-        if (Instance != this && Instance !=  null)
-        {
-            DestroyImmediate(this.gameObject);
-        }
-
-        Instance = this;
-    }
+    [SerializeField] private bool onlyFollow;
 
     private void Update()
     {
         var pos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePos);
+        pos.z = 0;
+        transform.position = pos;
         
-        var eventData = new PointerEventData(UIManager.Instance.EventSystem);
+        if(onlyFollow) return;
+        var eventData = new PointerEventData(UIManager.Instance.eventSystem);
         eventData.position = InputManager.Instance.MousePos;
         
         List<RaycastResult> results = new List<RaycastResult>();
@@ -37,8 +27,7 @@ public class SelectManager : MonoBehaviour
         
         GameManager.Instance.SetTextTransparency(transform.position, 5, Selected);
         
-        pos.z = 0;
-        transform.position = pos;
+        
         
         if (GameManager.Instance.IsBuilding) return;
 

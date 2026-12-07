@@ -10,7 +10,7 @@ namespace Placements
         
         private void Awake()
         {
-            type = BuildingType.Garden;
+            Type = BuildingType.Garden;
             TimeToConstruct = timeNeed;
         }
 

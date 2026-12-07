@@ -7,18 +7,9 @@ using Random = UnityEngine.Random;
 
 public class RessourceManager : MonoBehaviour
 {
-    public static RessourceManager Instance {
-        get; private set;
-    }
 
     private void Awake()
     {
-        if (Instance != this && Instance !=  null)
-        {
-            DestroyImmediate(this.gameObject);
-        }
-
-        Instance = this;
     }
 
     public float Letters;
@@ -125,9 +116,9 @@ public class RessourceManager : MonoBehaviour
     }
     public bool HasEnoughToBuild(Resource resource)
     {
-        return resource.InkNeeded <= Inks &&
-               resource.PigmentNeeded <= Pigments &&
-               resource.BuilderNeeded <= GameManager.Instance.NumberOfBuilders;
+        return resource.inkNeeded <= Inks &&
+               resource.pigmentNeeded <= Pigments &&
+               resource.builderNeeded <= GameManager.Instance.NumberOfBuilders;
     }
 
     public void UnSubscribeRessource(DrolleryJob.JobType type, int i1, int i2)

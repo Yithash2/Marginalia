@@ -39,7 +39,7 @@ public class CameraController : MonoBehaviour
             mousePos = InputManager.Instance.MousePos;
         }
         
-        var eventData = new PointerEventData(UIManager.Instance.EventSystem);
+        var eventData = new PointerEventData(UIManager.Instance.eventSystem);
         eventData.position = mousePos;
         
         List<RaycastResult> results = new List<RaycastResult>();

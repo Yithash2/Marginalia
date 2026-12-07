@@ -9,6 +9,15 @@ using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
+    #region Components
+
+    [field:SerializeField] public PlacementManager PlacementManager { get; private set; }
+    [field:SerializeField] public SelectManager SelectManager { get; private set; }
+    [field:SerializeField] public TimeManager TimeManager { get; private set; }
+    [field:SerializeField] public RessourceManager RessourceManager { get; private set; }
+
+    #endregion
+    
     public static GameManager Instance { get; protected set; }
 
     [SerializeField] private int WinScene;
@@ -50,7 +59,7 @@ public class GameManager : MonoBehaviour
         _buildingPlaces = new List<Building>();
         _buildingsUnderConstruction = new PriorityQueue<Building>(building =>
         {
-            return building.numberOfBuilderBuilding == 0 ? float.PositiveInfinity : building.RessourcesNeeded.BuilderNeeded / (float)building.numberOfBuilderBuilding;
+            return building.numberOfBuilderBuilding == 0 ? float.PositiveInfinity : building.RessourcesNeeded.builderNeeded / (float)building.numberOfBuilderBuilding;
         });
         _drolleries = new List<Drollery>();
     }
@@ -74,18 +83,18 @@ public class GameManager : MonoBehaviour
 
     public bool CanAddBuilding(Building build)
     {
-        if (build.type == Building.BuildingType.Garden)
+        if (build.Type == Building.BuildingType.Garden)
         {
             if (NumberOfGarden == 3)
                 return false;
         }
 
-        return NumberOfBuilders >= build.RessourcesNeeded.BuilderNeeded;
+        return NumberOfBuilders >= build.RessourcesNeeded.builderNeeded;
     }
 
     public void AddBuilding(Building build)
     {
-        if (build.type == Building.BuildingType.Learn)
+        if (build.Type == Building.BuildingType.Learn)
         {
             hasSchool = true;
         }
@@ -95,7 +104,7 @@ public class GameManager : MonoBehaviour
 
     public void AddBuildingToBeBuilt(Building build)
     {
-        if (build.type == Building.BuildingType.Garden)
+        if (build.Type == Building.BuildingType.Garden)
         {
             if (NumberOfGarden <= 3)
                 NumberOfGarden++;
@@ -112,7 +121,7 @@ public class GameManager : MonoBehaviour
     }
 
     [CanBeNull]
-    public Building WorkOnNextBuild()
+    public Building TryWorkOnNextBuild()
     {
         if (_buildingsUnderConstruction.Count == 0)
             return null;        
@@ -124,7 +133,7 @@ public class GameManager : MonoBehaviour
 
     public void CheckConstruction(Building build)
     {
-        if (build.numberOfBuilderBuilding == build.RessourcesNeeded.BuilderNeeded)
+        if (build.numberOfBuilderBuilding == build.RessourcesNeeded.builderNeeded)
         {
             _buildingsUnderConstruction.Pop();
         }
@@ -190,7 +199,7 @@ public class GameManager : MonoBehaviour
     {
         foreach (var build in _buildingPlaces)
         {
-            if (build.type == type)
+            if (build.Type == type)
             {
                 if (build.CanGetIn() && build.Placed)
                 {
@@ -204,9 +213,9 @@ public class GameManager : MonoBehaviour
 
     public void MakeMostOrAllDrolleryEat()
     {
-        var numberFed = Mathf.Min(_drolleries.Count*3, RessourceManager.Instance.Letters);
-        if (RessourceManager.Instance.Letters < _drolleries.Count*3) {
-            var difference = _drolleries.Count*3 - RessourceManager.Instance.Letters;
+        var numberFed = Mathf.Min(_drolleries.Count*3, RessourceManager.Letters);
+        if (RessourceManager.Letters < _drolleries.Count*3) {
+            var difference = _drolleries.Count*3 - RessourceManager.Letters;
             var copy = new List<Drollery>(_drolleries);
             for (int i = 0; i < difference; i++) {
                 var rdmIndex = Random.Range(0, copy.Count);
@@ -214,7 +223,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        RessourceManager.Instance.Letters -= numberFed;
+        RessourceManager.Letters -= numberFed;
 
         foreach (var drollery in _drolleries)
         {
@@ -292,7 +301,7 @@ public class GameManager : MonoBehaviour
         
         foreach (var build in _buildingPlaces)
         {
-            if (build.type == Building.BuildingType.Learn)
+            if (build.Type == Building.BuildingType.Learn)
             {
                 if (build.CanGetIn()) return true;
             }

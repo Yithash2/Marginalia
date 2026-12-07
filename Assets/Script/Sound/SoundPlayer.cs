@@ -20,33 +20,33 @@ public class SoundPlayer : MonoBehaviour
         _source = GetComponent<AudioSource>();
     }
 
-    public void PlaySound(Sound sound)
+    public void PlaySound(Sound sound, float pitch)
     {
         if (Random.Range(0, 1) > sound.chance)
             return;
 
         if (_currentSoundPlaying == null)
         {
-            ChangeSound(sound);
-            return;
+            ChangeSound(sound, pitch);
         }
-
-        if (_currentSoundPlaying?.priority <= sound.priority)
+        else
         {
-            ChangeSound(sound);
-        }
-        else if( (bool)_currentSoundPlaying?.canBePlayedWithOtherSound)
-        {
-            var go = Instantiate(sourcePrefab, transform.position, Quaternion.identity);
-            if (SoundManager.Instance.CanPlaySound(sound.priority))
+            if (_currentSoundPlaying?.priority <= sound.priority)
             {
-                var newSource = go.GetComponent<AudioSource>();
-                Play(newSource, sound);
-                StartCoroutine(DestroyIn(newSource, newSource.clip.length));
+                ChangeSound(sound, pitch);
             }
+            else if(sound.canBePlayedWithOtherSound)
+            {
+                var go = Instantiate(sourcePrefab, transform.position, Quaternion.identity);
+                if (SoundManager.Instance.CanPlaySound(sound.priority))
+                {
+                    var newSource = go.GetComponent<AudioSource>();
+                    Play(newSource, sound, pitch);
+                    StartCoroutine(DestroyIn(newSource, newSource.clip.length));
+                }
 
+            }
         }
-        
     }
 
     private IEnumerator DestroyIn(AudioSource source, float t)
@@ -55,9 +55,10 @@ public class SoundPlayer : MonoBehaviour
         Destroy(source.gameObject);
     }
 
-    private void Play(AudioSource source, Sound newSound)
+    private void Play(AudioSource source, Sound newSound, float pitch)
     {
         SoundManager.Instance.PlaySound(source);
+        source.pitch = pitch;
         source.clip = newSound.clip;
         source.loop = newSound.loops;
         source.maxDistance = newSound.distance;
@@ -66,18 +67,20 @@ public class SoundPlayer : MonoBehaviour
         source.Play();
     }
 
-    private void ChangeSound(Sound newSound)
+    private void ChangeSound(Sound newSound, float pitch)
     {
         
         if(!SoundManager.Instance.CanPlaySound(_source.priority))
             return;
-            
-        if (_source.isPlaying)
-        {
-            StopPlaying();
-        }
 
-        Play(_source, newSound);
+        StartCoroutine(WaitUntilSoundFinished(newSound, pitch));
+    }
+
+    private IEnumerator WaitUntilSoundFinished(Sound newSound, float pitch)
+    {
+        yield return new WaitUntil(() => !_source.isPlaying);
+        
+        Play(_source, newSound, pitch);
         _currentSoundPlaying = newSound;
         
         if (!newSound.loops)
@@ -100,7 +103,7 @@ public class SoundPlayer : MonoBehaviour
         if(_currentSoundPlaying == null)
             return;
         
-        if ((bool)_currentSoundPlaying?.loops)
+        if (_currentSoundPlaying?.loops == true)
             return;
         
         _counter += Time.deltaTime;

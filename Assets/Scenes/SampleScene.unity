@@ -267,9 +267,7 @@ MonoBehaviour:
   drolleryLayer:
     serializedVersion: 2
     m_Bits: 64
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 32
+  onlyFollow: 0
 --- !u!4 &55435136
 Transform:
   m_ObjectHideFlags: 0
@@ -964,6 +962,7 @@ GameObject:
   m_Component:
   - component: {fileID: 333774500}
   - component: {fileID: 333774501}
+  - component: {fileID: 333774502}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -1045,6 +1044,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!320 &333774502
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333774499}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 76013c88bd277d6459e003a5471c5501, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: -8157124142303415835, guid: 76013c88bd277d6459e003a5471c5501, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: -8333171526057370165, guid: 76013c88bd277d6459e003a5471c5501, type: 2}
+    value: {fileID: 0}
+  m_ExposedReferences:
+    m_References: []
 --- !u!1 &356307137
 GameObject:
   m_ObjectHideFlags: 0
@@ -3321,6 +3341,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8915833197410616642, guid: 5114f0fc6f44c8e4ab47f39d69e1314f, type: 3}
+      propertyPath: m_Pitch
+      value: 1.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8915833197410616642, guid: 5114f0fc6f44c8e4ab47f39d69e1314f, type: 3}
       propertyPath: Priority
       value: 127
       objectReference: {fileID: 0}
@@ -5312,7 +5336,7 @@ MonoBehaviour:
     ScreenPosition: {x: 0, y: 0}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.5, y: 0.39}
+      Size: {x: 0.62, y: 0.62}
     HardLimits:
       Enabled: 0
       Size: {x: 1.38, y: 1.21}
@@ -6167,7 +6191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 035c4431fe8a74e4ab45b2da08983ee5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxNumberOfSoundPlaying: 10
+  maxNumberOfSoundPlaying: 20
   maxHearingDistance: 0
 --- !u!1 &2119067367
 GameObject:
@@ -6213,6 +6237,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abbecba732404e4e864be81f325b1c32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  <PlacementManager>k__BackingField: {fileID: 63135934}
+  <SelectManager>k__BackingField: {fileID: 55435135}
+  <TimeManager>k__BackingField: {fileID: 758716191}
+  <RessourceManager>k__BackingField: {fileID: 1101446845}
   WinScene: 1
   LoseScene: 2
   NumberOfBuilders: 0
@@ -7639,6 +7667,10 @@ PrefabInstance:
     - target: {fileID: 6482942161025296869, guid: ddb40682a827d0c4baf3425272ee07e8, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6484805753255761982, guid: ddb40682a827d0c4baf3425272ee07e8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.0009765625
       objectReference: {fileID: 0}
     - target: {fileID: 6839371770295106701, guid: ddb40682a827d0c4baf3425272ee07e8, type: 3}
       propertyPath: m_AnchorMax.y

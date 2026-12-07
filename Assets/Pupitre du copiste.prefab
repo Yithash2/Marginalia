@@ -105,14 +105,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b286f6ef2494c7b831b6fee39776b07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::School
-  renderer: {fileID: 2063797584599811514}
-  PlacesDisponible: 0
+  <Renderer>k__BackingField: {fileID: 0}
+  placesOccuper: 0
   numberOfBuilderBuilding: 0
-  RessourcesNeeded:
-    BuilderNeeded: 1
-    InkNeeded: 8
-    PigmentNeeded: 6
-  collider: {fileID: 6643693918062716418}
+  <RessourcesNeeded>k__BackingField:
+    builderNeeded: 1
+    inkNeeded: 8
+    pigmentNeeded: 6
+  <BuildingCollider>k__BackingField: {fileID: 6643693918062716418}
   prefab: {fileID: 1847396608829609324}
   timeNeed: 15
 --- !u!61 &6643693918062716418

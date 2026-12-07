@@ -24,41 +24,41 @@ public class UIManager : MonoBehaviour
         Instance = this;
     }
     
-    [SerializeField] private GameObject DrolleryPanel;
+    [SerializeField] private GameObject drolleryPanel;
 
     [SerializeField] private HoverText hoverText;
 
     public GraphicRaycaster graphicRaycaster;
-    public EventSystem EventSystem;
+    public EventSystem eventSystem;
 
     [SerializeField] private Animator animator;
      
-    [SerializeField] private TextMeshProUGUI DrolleryNameTMP;
-    [SerializeField] private TextMeshProUGUI DrolleryEnergyTMP;
-    [SerializeField] private TextMeshProUGUI DrolleryLifeTMP;
-    [SerializeField] private TextMeshProUGUI DrolleryRoleTMP;
-    [SerializeField] private Slider DrolleryEnergySlider;
-    [SerializeField] private Slider DrolleryLifeSlider;
+    [SerializeField] private TextMeshProUGUI drolleryNameTMP;
+    [SerializeField] private TextMeshProUGUI drolleryEnergyTMP;
+    [SerializeField] private TextMeshProUGUI drolleryLifeTMP;
+    [SerializeField] private TextMeshProUGUI drolleryRoleTMP;
+    [SerializeField] private Slider drolleryEnergySlider;
+    [SerializeField] private Slider drolleryLifeSlider;
 
-    [SerializeField] private Button PaperPickerButton;
-    [SerializeField] private Button InkMakerButton;
-    [SerializeField] private Button PigmentCrusherButton;
-    [SerializeField] private Button BuilderButton;
+    [SerializeField] private Button paperPickerButton;
+    [SerializeField] private Button inkMakerButton;
+    [SerializeField] private Button pigmentCrusherButton;
+    [SerializeField] private Button builderButton;
 
-    [SerializeField] private List<Building> BuildingPrefab;
+    [SerializeField] private List<Building> buildingPrefab;
 
     [SerializeField] private List<Button> buildButton;
 
-    [SerializeField] private TextMeshProUGUI LetterTMP;
-    [SerializeField] private TextMeshProUGUI InkTMP;
-    [SerializeField] private TextMeshProUGUI PigmentTMP;
-    [SerializeField] private TextMeshProUGUI DrolleryCountTMP;
+    [SerializeField] private TextMeshProUGUI letterTMP;
+    [SerializeField] private TextMeshProUGUI inkTMP;
+    [SerializeField] private TextMeshProUGUI pigmentTMP;
+    [SerializeField] private TextMeshProUGUI drolleryCountTMP;
 
-    [SerializeField] private TextMeshProUGUI AvancementTMP;
-    [SerializeField] private Slider AvancementSlider;
+    [SerializeField] private TextMeshProUGUI avancementTMP;
+    [SerializeField] private Slider avancementSlider;
     
-    [SerializeField] private TextMeshProUGUI DayTMP;
-    [SerializeField] private Slider DaySlider;
+    [SerializeField] private TextMeshProUGUI dayTMP;
+    [SerializeField] private Slider daySlider;
 
 	[SerializeField] private AudioMixer audioMixer;
     [SerializeField] private AudioMixerGroup masterVolume;
@@ -68,8 +68,8 @@ public class UIManager : MonoBehaviour
     [Serializable]
     private struct TimeScale
     {
-        public Button Btn;
-        public float Scale;
+        public Button button;
+        public float scale;
     }
     
     [SerializeField] private List<TimeScale> timeScaleButton;
@@ -98,21 +98,21 @@ public class UIManager : MonoBehaviour
         for (int i = 0; i < buildButton.Count; i++)
         {
             buildButton[i].interactable =
-                RessourceManager.Instance.HasEnoughToBuild(BuildingPrefab[i].RessourcesNeeded);
+                GameManager.Instance.RessourceManager.HasEnoughToBuild(buildingPrefab[i].RessourcesNeeded);
         }
 
-        AvancementSlider.value = GameManager.Instance.Avancement / 100;
-        AvancementTMP.text = $"Enlumuminiure {Mathf.Floor(GameManager.Instance.Avancement)}%";
+        avancementSlider.value = GameManager.Instance.Avancement / 100;
+        avancementTMP.text = $"Enlumuminiure {Mathf.Floor(GameManager.Instance.Avancement)}%";
 
-        DayTMP.text = $"Jour {TimeManager.Instance.CurrentDay}";
-        DaySlider.value = TimeManager.Instance.DayCompletion();
+        dayTMP.text = $"Jour {GameManager.Instance.TimeManager.CurrentDay}";
+        daySlider.value = GameManager.Instance.TimeManager.DayCompletion();
 
-        LetterTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Letters)} Lettres";
-        InkTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Inks)} Encres";
-        PigmentTMP.text = $"{Mathf.Floor(RessourceManager.Instance.Pigments)} Pigments";
-        DrolleryCountTMP.text = $"{GameManager.Instance.DrolleryCount} Drôleries";
+        letterTMP.text = $"{Mathf.Floor(GameManager.Instance.RessourceManager.Letters)} Lettres";
+        inkTMP.text = $"{Mathf.Floor(GameManager.Instance.RessourceManager.Inks)} Encres";
+        pigmentTMP.text = $"{Mathf.Floor(GameManager.Instance.RessourceManager.Pigments)} Pigments";
+        drolleryCountTMP.text = $"{GameManager.Instance.DrolleryCount} Drôleries";
 
-        if (selected)
+        if (GameManager.Instance.SelectManager.Selected)
         {
             UpdateSelected();
         }
@@ -142,29 +142,30 @@ public class UIManager : MonoBehaviour
 
     public void UpdateSelected()
     {
-        DrolleryEnergyTMP.text = $"{Mathf.Floor(selected.currentEnergy)}/100";
-        DrolleryLifeTMP.text = $"{selected.currentLifetime}/12";
+        var selected = GameManager.Instance.SelectManager.Selected;
+        drolleryEnergyTMP.text = $"{Mathf.Floor(selected.currentEnergy)}/100";
+        drolleryLifeTMP.text = $"{selected.currentLifetime}/12";
         string state = selected.CurrentState.ToString();
-        DrolleryRoleTMP.text = $"{selected.currentJob.ToString()} - {state}";
+        drolleryRoleTMP.text = $"{selected.currentJob.ToString()} - {state}";
         
-        DrolleryEnergySlider.value = selected.currentEnergy / 100f;
-        DrolleryLifeSlider.value = selected.currentLifetime / 12f;
+        drolleryEnergySlider.value = selected.currentEnergy / 100f;
+        drolleryLifeSlider.value = selected.currentLifetime / 12f;
         
         ActivateAllButtons();
         switch (selected.currentJob)
         {
             
             case DrolleryJob.JobType.Glaneuse:
-                PaperPickerButton.interactable = false;
+                paperPickerButton.interactable = false;
                 break;
             case DrolleryJob.JobType.Encreuse :
-                InkMakerButton.interactable = false;
+                inkMakerButton.interactable = false;
                 break;
             case DrolleryJob.JobType.Broyeuse :
-                PigmentCrusherButton.interactable = false;
+                pigmentCrusherButton.interactable = false;
                 break;
             case DrolleryJob.JobType.Enlumineuse :
-                BuilderButton.interactable = false;
+                builderButton.interactable = false;
                 break;
         }
 
@@ -179,7 +180,7 @@ public class UIManager : MonoBehaviour
         audioMixer.SetFloat("MasterVolume", Mathf.Log10(value)*20);
     }
     
-    public void SetSFXVolume(float value)
+    public void SetSfxVolume(float value)
     {
         audioMixer.SetFloat("SFXVolume", Mathf.Log10(value)*20);
         
@@ -192,30 +193,27 @@ public class UIManager : MonoBehaviour
 
     public void MakeSelectedBuilder()
     {
-        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Enlumineuse]);
+        GameManager.Instance.SelectManager.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Enlumineuse]);
     }
 
     public void MakeSelectedInkMaker()
     {
-        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Encreuse]);
+        GameManager.Instance.SelectManager.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Encreuse]);
     }
 
     public void MakeSelectedPaperPicker()
     {
-        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Glaneuse]);
+        GameManager.Instance.SelectManager.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Glaneuse]);
     }
 
     public void MakeSelectedPigmentCrusher()
     {
-        SelectManager.Instance.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Broyeuse]);
+        GameManager.Instance.SelectManager.Selected.Learn(DrolleryJob.Jobs[DrolleryJob.JobType.Broyeuse]);
         
     }
-
-    private Drollery selected;
     public void OnNewDrollerySelected(Drollery drollery)
     {
-        selected = drollery;
-        DrolleryNameTMP.text = drollery.name;
+        drolleryNameTMP.text = drollery.name;
 
         UpdateSelected();
         
@@ -224,37 +222,35 @@ public class UIManager : MonoBehaviour
 
     public void OnDrolleryDeselect()
     {
-        selected = null;
         animator.SetBool("DrollerySelected", false);
         //DrolleryPanel.SetActive(false);
     }
 
     public void DeactivateAllButtons()
     {
-        PaperPickerButton.interactable = false;
-        InkMakerButton.interactable = false;
-        PigmentCrusherButton.interactable = false;
-        BuilderButton.interactable = false;
+        paperPickerButton.interactable = false;
+        inkMakerButton.interactable = false;
+        pigmentCrusherButton.interactable = false;
+        builderButton.interactable = false;
     }
 
     public void ActivateAllButtons()
     {
-        PaperPickerButton.interactable = true;
-        InkMakerButton.interactable = true;
-        PigmentCrusherButton.interactable = true;
-        BuilderButton.interactable = true;
+        paperPickerButton.interactable = true;
+        inkMakerButton.interactable = true;
+        pigmentCrusherButton.interactable = true;
+        builderButton.interactable = true;
     }
 
     public void SpawnBuilingOfType(int type)
     {
-        if (RessourceManager.Instance.HasEnoughToBuild(BuildingPrefab[type].RessourcesNeeded))
+        if (GameManager.Instance.RessourceManager.HasEnoughToBuild(buildingPrefab[type].RessourcesNeeded))
         {
             GameManager.Instance.IsBuilding = true;
-            var go = Instantiate(BuildingPrefab[type].prefab);
-            if(PlacementManager.Instance.CurrentObjectInHand)
-                Destroy(PlacementManager.Instance.CurrentObjectInHand.gameObject);
-            PlacementManager.Instance.CurrentObjectInHand = go.GetComponent<Building>();
-            
+            var go = Instantiate(buildingPrefab[type].prefab);
+            if(GameManager.Instance.PlacementManager.CurrentObjectInHand)
+                Destroy(GameManager.Instance.PlacementManager.CurrentObjectInHand.gameObject);
+            GameManager.Instance.PlacementManager.CurrentObjectInHand = go.GetComponent<Building>();
         }
     }
 
@@ -272,11 +268,11 @@ public class UIManager : MonoBehaviour
 
     public void ChangeTimeRate(int current)
     {
-        Time.timeScale = timeScaleButton[current].Scale;
+        Time.timeScale = timeScaleButton[current].scale;
         foreach (var btn in timeScaleButton)
         {
-            btn.Btn.interactable = true;
+            btn.button.interactable = true;
         }
-        timeScaleButton[current].Btn.interactable = false;
+        timeScaleButton[current].button.interactable = false;
     }
 }

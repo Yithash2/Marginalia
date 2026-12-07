@@ -8,7 +8,7 @@ namespace Placements
         private void Awake()
         {
             NumberOfMaxPlaces = 1;
-            type = BuildingType.Sleep;
+            Type = BuildingType.Sleep;
             TimeToConstruct = timeNeed;
         }
     }

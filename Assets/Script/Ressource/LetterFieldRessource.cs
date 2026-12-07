@@ -10,7 +10,6 @@ namespace Script.Ressource
         public Vector3 GetRandomLetter(out int i)
         {
             i = Random.Range(0, tmpField.textInfo.characterCount);
-            print(tmpField.textInfo.characterCount);
             return tmpField.transform.TransformPoint(tmpField.textInfo.characterInfo[i].bottomLeft);
         }
 

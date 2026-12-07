@@ -8,7 +8,7 @@ public class Miniature : Building
     
     private void Awake()
     {
-        type = BuildingType.Miniature;
+        Type = BuildingType.Miniature;
         TimeToConstruct = timeNeed;
         HasAnAbility = true;
     }

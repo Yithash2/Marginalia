@@ -54,8 +54,8 @@ namespace Placements
                  return false;
              }
              
-             var min = obj.collider.bounds.min;
-             var max = obj.collider.bounds.max;
+             var min = obj.BuildingCollider.bounds.min;
+             var max = obj.BuildingCollider.bounds.max;
 
              var minIndex = WorldToGridIndex(min, true);
              var maxIndex = WorldToGridIndex(new Vector2(

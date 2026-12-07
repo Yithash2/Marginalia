@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 6396155351511412531}
   - component: {fileID: 1106990827339452193}
   m_Layer: 5
-  m_Name: Panel (1)
+  m_Name: InkCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -213,7 +213,7 @@ GameObject:
   - component: {fileID: 1027895595472686590}
   - component: {fileID: 94675007980823984}
   m_Layer: 5
-  m_Name: Image
+  m_Name: LetterImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -308,7 +308,7 @@ GameObject:
   - component: {fileID: 8626106695948779054}
   - component: {fileID: 6864507228946597665}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: SoundEffectVolumeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -389,7 +389,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 60736599129944352}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: SetSFXVolume
+        m_MethodName: SetSfxVolume
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -432,7 +432,7 @@ GameObject:
   - component: {fileID: 4890133074894569794}
   - component: {fileID: 8439794761882160069}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Reset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -564,7 +564,7 @@ GameObject:
   - component: {fileID: 2235977508683250822}
   - component: {fileID: 7765270886909364645}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: GeneralVolumeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -724,7 +724,7 @@ GameObject:
   - component: {fileID: 6775129715584937776}
   - component: {fileID: 6174126792371227381}
   m_Layer: 5
-  m_Name: Image
+  m_Name: DrolleryImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -819,7 +819,7 @@ GameObject:
   - component: {fileID: 1140136188399223341}
   - component: {fileID: 1885353595478236810}
   m_Layer: 5
-  m_Name: "M\xE9tier (1)"
+  m_Name: CTAJob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -956,7 +956,7 @@ GameObject:
   - component: {fileID: 5261296120804664727}
   - component: {fileID: 6190701853431095023}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: AgeText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1097,7 +1097,7 @@ GameObject:
   - component: {fileID: 3115041961826687583}
   - component: {fileID: 985191025487175841}
   m_Layer: 5
-  m_Name: Panel (2)
+  m_Name: PigmentCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1597,7 +1597,7 @@ GameObject:
   - component: {fileID: 1908496966374301670}
   - component: {fileID: 861759333948477222}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: PigmentText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1808,7 +1808,7 @@ GameObject:
   - component: {fileID: 7308924824642733649}
   - component: {fileID: 8895308607014977455}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: Line 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2502,7 +2502,7 @@ GameObject:
   - component: {fileID: 7530500546795894957}
   - component: {fileID: 2073643190179431491}
   m_Layer: 5
-  m_Name: Button (2)
+  m_Name: Quit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2756,7 +2756,7 @@ GameObject:
   - component: {fileID: 5939810350668961900}
   - component: {fileID: 6510971319631569429}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: EnergyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2895,7 +2895,7 @@ GameObject:
   - component: {fileID: 7067158073024042368}
   - component: {fileID: 1129056905760482331}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: CTAVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3031,7 +3031,7 @@ GameObject:
   - component: {fileID: 1505037440314524749}
   - component: {fileID: 4703216984988046890}
   m_Layer: 5
-  m_Name: Jauge Age
+  m_Name: DrolleryAge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3096,7 +3096,7 @@ GameObject:
   - component: {fileID: 6344323960519104411}
   - component: {fileID: 6859654407859053316}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: LettersText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3234,7 +3234,7 @@ GameObject:
   - component: {fileID: 193101796620896731}
   - component: {fileID: 4444738944976167966}
   m_Layer: 5
-  m_Name: Image
+  m_Name: InkImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3329,7 +3329,7 @@ GameObject:
   - component: {fileID: 4122555377688167214}
   - component: {fileID: 8081952413869621253}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: InkText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3468,7 +3468,7 @@ GameObject:
   - component: {fileID: 5457083201946634118}
   - component: {fileID: 4292850102822916804}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: ResetText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3604,7 +3604,7 @@ GameObject:
   - component: {fileID: 1864351140299240473}
   - component: {fileID: 4413727771885329650}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: Completion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4195,7 +4195,7 @@ GameObject:
   - component: {fileID: 8283615391049916501}
   - component: {fileID: 4517596873674139599}
   m_Layer: 5
-  m_Name: Panel (1)
+  m_Name: ButtonsPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4955,7 +4955,7 @@ GameObject:
   - component: {fileID: 9159341112668620408}
   - component: {fileID: 3978501189449498862}
   m_Layer: 5
-  m_Name: GameObject (1)
+  m_Name: DayCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5021,7 +5021,7 @@ GameObject:
   - component: {fileID: 3244736155112522790}
   - component: {fileID: 2493928310489094487}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: Return
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5569,7 +5569,7 @@ GameObject:
   - component: {fileID: 8927043229294164508}
   - component: {fileID: 3759179571783285681}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: DrolleryInfoPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5676,7 +5676,7 @@ GameObject:
   - component: {fileID: 4827821870925908785}
   - component: {fileID: 2450919691350748203}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: DayText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5813,7 +5813,7 @@ GameObject:
   - component: {fileID: 2004039773552447799}
   - component: {fileID: 2731814668953976461}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: DrolleryName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5952,7 +5952,7 @@ GameObject:
   - component: {fileID: 3155799838325831352}
   - component: {fileID: 7329317222493885345}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: LettersCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6802,7 +6802,7 @@ GameObject:
   - component: {fileID: 2089264623870794022}
   - component: {fileID: 8088017730768487565}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: GeneralVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6944,7 +6944,7 @@ GameObject:
   - component: {fileID: 3931498389964342800}
   - component: {fileID: 6341210502409296105}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: VolumePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7069,7 +7069,7 @@ GameObject:
   - component: {fileID: 7813598944439543173}
   - component: {fileID: 1799711518217210602}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: GeneralVolumeText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7449,7 +7449,7 @@ GameObject:
   - component: {fileID: 1860747403929652465}
   - component: {fileID: 810942363621073895}
   m_Layer: 5
-  m_Name: GameObject (1)
+  m_Name: SimulationSpeedButtons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8034,22 +8034,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 800b577b67951534ea762b92f59d079d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  DrolleryPanel: {fileID: 3216861569393356740}
+  drolleryPanel: {fileID: 0}
   hoverText: {fileID: 5177985632443746346}
   graphicRaycaster: {fileID: 6603728168035321062}
-  EventSystem: {fileID: 0}
+  eventSystem: {fileID: 0}
   animator: {fileID: 3432558330873692526}
-  DrolleryNameTMP: {fileID: 2731814668953976461}
-  DrolleryEnergyTMP: {fileID: 6510971319631569429}
-  DrolleryLifeTMP: {fileID: 6190701853431095023}
-  DrolleryRoleTMP: {fileID: 2445816988016994554}
-  DrolleryEnergySlider: {fileID: 1803688561357405332}
-  DrolleryLifeSlider: {fileID: 5404464038918035649}
-  PaperPickerButton: {fileID: 4124430768801264376}
-  InkMakerButton: {fileID: 8306141532998692741}
-  PigmentCrusherButton: {fileID: 8071428633378530832}
-  BuilderButton: {fileID: 4893350861386219451}
-  BuildingPrefab:
+  drolleryNameTMP: {fileID: 2731814668953976461}
+  drolleryEnergyTMP: {fileID: 6510971319631569429}
+  drolleryLifeTMP: {fileID: 6190701853431095023}
+  drolleryRoleTMP: {fileID: 2445816988016994554}
+  drolleryEnergySlider: {fileID: 1803688561357405332}
+  drolleryLifeSlider: {fileID: 5404464038918035649}
+  paperPickerButton: {fileID: 4124430768801264376}
+  inkMakerButton: {fileID: 8306141532998692741}
+  pigmentCrusherButton: {fileID: 8071428633378530832}
+  builderButton: {fileID: 4893350861386219451}
+  buildingPrefab:
   - {fileID: 4280561524003672895, guid: 227f1fa7367d40440912e0e25fe3a88f, type: 3}
   - {fileID: 203532916163909425, guid: 7fdf4925bfe49be459e230c75c5af01e, type: 3}
   - {fileID: 3168433134676020421, guid: 44ea15666f967ae4faad814ef765a0ce, type: 3}
@@ -8061,27 +8061,27 @@ MonoBehaviour:
   - {fileID: 6776146475330638570}
   - {fileID: 3745341982668843523}
   - {fileID: 9133157253731716393}
-  LetterTMP: {fileID: 6859654407859053316}
-  InkTMP: {fileID: 8081952413869621253}
-  PigmentTMP: {fileID: 861759333948477222}
-  DrolleryCountTMP: {fileID: 7071028638189162944}
-  AvancementTMP: {fileID: 3506931073296736976}
-  AvancementSlider: {fileID: 8757572108448449432}
-  DayTMP: {fileID: 2450919691350748203}
-  DaySlider: {fileID: 7572169895527501609}
+  letterTMP: {fileID: 6859654407859053316}
+  inkTMP: {fileID: 8081952413869621253}
+  pigmentTMP: {fileID: 861759333948477222}
+  drolleryCountTMP: {fileID: 7071028638189162944}
+  avancementTMP: {fileID: 3506931073296736976}
+  avancementSlider: {fileID: 8757572108448449432}
+  dayTMP: {fileID: 2450919691350748203}
+  daySlider: {fileID: 7572169895527501609}
   audioMixer: {fileID: 24100000, guid: 07653f3ececa45742849157a2c251aa4, type: 2}
   masterVolume: {fileID: 24300002, guid: 07653f3ececa45742849157a2c251aa4, type: 2}
   sfxVolume: {fileID: 2335741621699571865, guid: 07653f3ececa45742849157a2c251aa4, type: 2}
   musicVolume: {fileID: 1578595653624832782, guid: 07653f3ececa45742849157a2c251aa4, type: 2}
   timeScaleButton:
-  - Btn: {fileID: 7464309179426587148}
-    Scale: 0
-  - Btn: {fileID: 4165660141712072519}
-    Scale: 0.5
-  - Btn: {fileID: 8414988652550755837}
-    Scale: 1
-  - Btn: {fileID: 6371969721585221005}
-    Scale: 2
+  - button: {fileID: 7464309179426587148}
+    scale: 0
+  - button: {fileID: 4165660141712072519}
+    scale: 1
+  - button: {fileID: 8414988652550755837}
+    scale: 2
+  - button: {fileID: 6371969721585221005}
+    scale: 3
 --- !u!95 &3432558330873692526
 Animator:
   serializedVersion: 7
@@ -8254,7 +8254,7 @@ GameObject:
   - component: {fileID: 2298720635240888787}
   - component: {fileID: 7577509432744186326}
   m_Layer: 5
-  m_Name: Panel (1)
+  m_Name: InfoBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8510,7 +8510,7 @@ GameObject:
   - component: {fileID: 4248557081968863741}
   - component: {fileID: 1971244078166632149}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: JobContener
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8702,7 +8702,7 @@ GameObject:
   - component: {fileID: 8418252155046447056}
   - component: {fileID: 4962542653765244396}
   m_Layer: 5
-  m_Name: Toggle
+  m_Name: Pause
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9202,7 +9202,7 @@ GameObject:
   - component: {fileID: 6379212372314740374}
   - component: {fileID: 4489707732128440481}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: QuitText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9701,7 +9701,7 @@ GameObject:
   - component: {fileID: 3127588821438046282}
   - component: {fileID: 1803688561357405332}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: EnergySlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9930,7 +9930,7 @@ GameObject:
   - component: {fileID: 3256192514600892567}
   - component: {fileID: 2981732540892570515}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: MusicVolumeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10144,7 +10144,7 @@ GameObject:
   - component: {fileID: 6400392057457938183}
   - component: {fileID: 4087639756905516983}
   m_Layer: 5
-  m_Name: GameObject (2)
+  m_Name: MusicVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10672,7 +10672,7 @@ GameObject:
   - component: {fileID: 1527139930273155782}
   - component: {fileID: 834830930830559179}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: ReturnText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10963,7 +10963,7 @@ GameObject:
   - component: {fileID: 4672963995215075186}
   - component: {fileID: 2445816988016994554}
   m_Layer: 5
-  m_Name: "M\xE9tier"
+  m_Name: DrolleryJobState
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11698,7 +11698,7 @@ GameObject:
   - component: {fileID: 2441822157594747072}
   - component: {fileID: 5404464038918035649}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: AgeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12223,7 +12223,7 @@ GameObject:
   - component: {fileID: 4632056332268194435}
   - component: {fileID: 8379155373348600384}
   m_Layer: 5
-  m_Name: GameObject (1)
+  m_Name: ControlPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12310,7 +12310,7 @@ GameObject:
   - component: {fileID: 3585514996510584145}
   - component: {fileID: 6017179397684525564}
   m_Layer: 5
-  m_Name: Panel (3)
+  m_Name: DrolletyCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12712,7 +12712,7 @@ GameObject:
   - component: {fileID: 3803143492112340187}
   - component: {fileID: 5667786833144509813}
   m_Layer: 5
-  m_Name: GameObject (1)
+  m_Name: SoundEffectVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13224,7 +13224,7 @@ GameObject:
   - component: {fileID: 2642006077076607835}
   - component: {fileID: 7038537685684646377}
   m_Layer: 5
-  m_Name: Jauge Energie
+  m_Name: DrolleryEnergy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13425,7 +13425,7 @@ GameObject:
   - component: {fileID: 7370427052828123025}
   - component: {fileID: 7104464092932080645}
   m_Layer: 5
-  m_Name: GameObject (1)
+  m_Name: Line 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14028,7 +14028,7 @@ GameObject:
   - component: {fileID: 8644360447204114251}
   - component: {fileID: 1266242887700119242}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: BuildingPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14416,7 +14416,7 @@ GameObject:
   - component: {fileID: 4050894371502588405}
   - component: {fileID: 6884160739891077825}
   m_Layer: 5
-  m_Name: Image
+  m_Name: PigmentImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14796,7 +14796,7 @@ GameObject:
   - component: {fileID: 8932536940435058810}
   - component: {fileID: 2833338980476250720}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: MusicVolumeText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14933,7 +14933,7 @@ GameObject:
   - component: {fileID: 5419601014250596405}
   - component: {fileID: 3506931073296736976}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: CompletionText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15144,7 +15144,7 @@ GameObject:
   - component: {fileID: 7169615640797253357}
   - component: {fileID: 8757572108448449432}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: CompletionSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15887,7 +15887,7 @@ GameObject:
   - component: {fileID: 3206902907425444224}
   - component: {fileID: 1190401228148726323}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: SoundEffectVolumeText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16024,7 +16024,7 @@ GameObject:
   - component: {fileID: 4083232150176585912}
   - component: {fileID: 4194522923617516342}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Transition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16235,7 +16235,7 @@ GameObject:
   - component: {fileID: 5840573568770282825}
   - component: {fileID: 7572169895527501609}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: DaySlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16688,7 +16688,7 @@ GameObject:
   - component: {fileID: 4985921867756206305}
   - component: {fileID: 7071028638189162944}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: DrolleryText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

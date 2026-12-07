@@ -6,7 +6,7 @@ public class Librarby : Building
     [SerializeField] private float amountGiven = 0.05f;
     private void Awake()
     {
-        type = BuildingType.Library;
+        Type = BuildingType.Library;
         TimeToConstruct = timeNeed;
         HasAnAbility = true;
     }

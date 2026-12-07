@@ -8,7 +8,7 @@ public class School : Building
     private void Awake()
     {
         NumberOfMaxPlaces = 2;
-        type = BuildingType.Learn;
+        Type = BuildingType.Learn;
         TimeToConstruct = timeNeed;
     }
 }

@@ -106,14 +106,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 631b02584de64ea8951cc11727883a1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Placements.Habitation
-  renderer: {fileID: 802080618523316870}
-  PlacesDisponible: 0
+  <Renderer>k__BackingField: {fileID: 0}
+  placesOccuper: 0
   numberOfBuilderBuilding: 0
-  RessourcesNeeded:
-    BuilderNeeded: 1
-    InkNeeded: 3
-    PigmentNeeded: 3
-  collider: {fileID: 5933255579477154477}
+  <RessourcesNeeded>k__BackingField:
+    builderNeeded: 1
+    inkNeeded: 5
+    pigmentNeeded: 3
+  <BuildingCollider>k__BackingField: {fileID: 5933255579477154477}
   prefab: {fileID: 7974933137989256171}
   timeNeed: 10
 --- !u!61 &5933255579477154477

@@ -10,12 +10,6 @@ using Vector3 = UnityEngine.Vector3;
 
     public class PlacementManager : MonoBehaviour
     {
-        
-        public static PlacementManager Instance{
-            get;
-            protected set;
-        }
-        
         public LayerMask layerGrid;
        
 
@@ -72,15 +66,5 @@ using Vector3 = UnityEngine.Vector3;
                 CurrentObjectInHand = null;
                 GameManager.Instance.IsBuilding = false;
             }
-        }
-
-        private void Awake()
-        {
-            if (Instance != this && Instance !=  null)
-            {
-                DestroyImmediate(this.gameObject);
-            }
-
-            Instance = this;
         }
     }

@@ -16,6 +16,8 @@ public class InputManager : MonoBehaviour
     public bool RightClick { get; private set; }
     private float _leftClickCounter = 0;
     private float _rightClickCounter = 0;
+
+    private bool _drag;
     public bool Drag { get; private set; }
 
     public float Scroll => _inputActions.actions["Scroll"].ReadValue<float>();
@@ -24,8 +26,10 @@ public class InputManager : MonoBehaviour
         _inputActions.actions["MouseClick"].started += context => { LeftClick = true;
             _leftClickCounter = 0;
         };
-        _inputActions.actions["MouseClick"].performed += context => { Drag = true;};
-        _inputActions.actions["MouseClick"].canceled += context => { Drag = false;};
+        _inputActions.actions["MouseClick"].performed += context => { _drag = true;};
+        _inputActions.actions["MouseClick"].canceled += context => { _drag = false;
+            Drag = false;
+        };
         
         _inputActions.actions["RightClick"].started += context => { RightClick = true;
             _rightClickCounter = 0;
@@ -52,6 +56,10 @@ public class InputManager : MonoBehaviour
         else
         {
             LeftClick = false;
+            if (_drag)
+            {
+                Drag = true;
+            }
         }
         
         if (_rightClickCounter < 0.001)
@@ -73,9 +81,15 @@ public class InputManager : MonoBehaviour
                 _leftClickCounter = 0;
             };
             // ReSharper disable once EventUnsubscriptionViaAnonymousDelegate
-            _inputActions.actions["MouseClick"].performed -= context => { Drag = context.performed;};
+            _inputActions.actions["MouseClick"].performed -= context => { _drag = true;};
             
-            _inputActions.actions["MouseClick"].canceled -= context => { Drag = false;};
+            // ReSharper disable once EventUnsubscriptionViaAnonymousDelegate
+            
+            _inputActions.actions["MouseClick"].canceled -= context => { _drag = false;
+                Drag = false;
+            };;
+            
+            // ReSharper disable once EventUnsubscriptionViaAnonymousDelegate
             
             _inputActions.actions["RightClick"].started -= context => { RightClick = true;
                 _rightClickCounter = 0;

@@ -6,21 +6,8 @@ public class TimeManager : MonoBehaviour
 {
     
     private List<PageText> _story;
+    
     [SerializeField] private LetterFieldRessource[] paragraphs;
-    public static TimeManager Instance {
-        get; private set;
-    }
-
-    private void Awake()
-    {
-        if (Instance != this && Instance !=  null)
-        {
-            DestroyImmediate(this.gameObject);
-        }
-
-        Instance = this;
-    }
-
     private void Start()
     {
         GameManager.Instance.SpawnNewDrollery();

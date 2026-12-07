@@ -1,4 +1,5 @@
-﻿using System;
+﻿using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SoundManager : MonoBehaviour
@@ -49,6 +50,13 @@ public class SoundManager : MonoBehaviour
 
     public void DeleteSound(AudioSource player)
     {
+        StartCoroutine(WaitBeforeRemoving(player));
+    }
+
+    private IEnumerator WaitBeforeRemoving(AudioSource player)
+    {
+
+        yield return new WaitForSeconds(Random.Range(0f, 0.3f));
         _queue.Delete(player);
     }
 
