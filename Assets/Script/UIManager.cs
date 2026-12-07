@@ -266,6 +266,16 @@ public class UIManager : MonoBehaviour
         animator.SetBool("IsBuilding",b);
     }
 
+    private float _previousValue;
+    public void StopTime(bool value)
+    {
+        if (value)
+        {
+            _previousValue = Time.timeScale;
+        }
+        Time.timeScale = value ? 0 : _previousValue;
+    }
+
     public void ChangeTimeRate(int current)
     {
         Time.timeScale = timeScaleButton[current].scale;
