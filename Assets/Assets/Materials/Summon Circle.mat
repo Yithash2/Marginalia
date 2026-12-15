@@ -69,7 +69,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _maxSpeed: 1
+    - _maxSpeed: 0.5
     - _progression: 0
     m_Colors:
     - _Color: {r: 0.64705884, g: 0, b: 0.20392157, a: 1}

@@ -141,6 +141,8 @@ public class GameManager : MonoBehaviour
     
     public void AddAvancement(float value)
     {
+        if(_isWinning) return;
+        
         value = value < 0 ? 0 : (value > 100) ? 100 : value;
 
         if (Avancement >= 100)
@@ -156,13 +158,11 @@ public class GameManager : MonoBehaviour
         circleMaterial.material.SetFloat("_progression", Avancement/100);
     }
 
+    private bool _isWinning;
     private IEnumerator OnWin()
     {
         for (float t = 0; t <= 2f; t += Time.deltaTime)
         {
-            yield return new WaitForEndOfFrame();
-            Avancement = 100;
-
             yield return 0;
         }
         SceneManager.LoadScene(WinScene);
@@ -181,6 +181,8 @@ public class GameManager : MonoBehaviour
 
     public void RemoveAvancement(float value)
     {
+        if(_isWinning) return;
+        
         value = value < 0 ? 0 : (value > 100) ? 100 : value;
 
         if (Avancement <= 0)

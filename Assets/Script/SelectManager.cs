@@ -27,8 +27,6 @@ public class SelectManager : MonoBehaviour
         
         GameManager.Instance.SetTextTransparency(transform.position, 5, Selected);
         
-        
-        
         if (GameManager.Instance.IsBuilding) return;
 
         if(results.Count != 0)

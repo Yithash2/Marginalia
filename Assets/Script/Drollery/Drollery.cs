@@ -338,7 +338,6 @@ public class Drollery : MonoBehaviour
             yield return 0;
         }
         
-        source.PlaySound(sound.work, pitch);
         while (CurrentState != DrolleryVisibleState.Fatiguée)
         {
             if (IsPicked)
@@ -359,8 +358,9 @@ public class Drollery : MonoBehaviour
                     
                     if(ressourceCounter >= 5)
                     {
+                        source.PlaySound(sound.work, pitch);
                         GameManager.Instance.RessourceManager.UnSubscribeRessource(currentJob, index.Item1, index.Item2);
-                        GameManager.Instance.RessourceManager.AddRessource(job.GainPerCycle * GameManager.Instance.CurrentJobMult(this) / job.cycle, false);
+                        GameManager.Instance.RessourceManager.AddRessource(job.GainPerCycle * GameManager.Instance.CurrentJobMult(this), false);
                         Instantiate(jobParticle,transform.position, jobParticle.transform.rotation); 
                         currentState = DrolleryState.Ready;
                         yield break;
@@ -372,6 +372,7 @@ public class Drollery : MonoBehaviour
                     if (ressourceCounter >= job.cycle)
                     {
                         ressourceCounter = 0;
+                        source.PlaySound(sound.work, pitch);
                         Instantiate(jobParticle,transform.position, jobParticle.transform.rotation); 
                     }
                 }
@@ -464,7 +465,7 @@ public class Drollery : MonoBehaviour
     public void Spawn()
     {
         GameManager.Instance.AddDrollery(this);
-        pitch = Random.Range(0f, 2f);
+        pitch = Random.Range(0.7f, 1.5f);
         name = GameManager.Instance.TheAmazingDrolleryBank.GetRandomName();
         sound = GameManager.Instance.TheAmazingDrolleryBank.GetRandomSound();
         currentLifetime = Random.Range(0, 3);
@@ -543,7 +544,6 @@ public class Drollery : MonoBehaviour
         _animator.IsVisible(false);
         
         source.PlaySound(sound.learning, pitch);
-        
         for (float t = 0; t < GameManager.Instance.GlobalStatistics.timeToLearn; t+=Time.deltaTime)
         {
             if (_isDying)
@@ -555,6 +555,7 @@ public class Drollery : MonoBehaviour
             yield return 0;
         }
 
+        source.StopPlaying();
         source.PlaySound(sound.outOfSchool, pitch);
         _animator.IsVisible(true);
         GameManager.Instance.UpdateRole(currentJob, newJob.type);

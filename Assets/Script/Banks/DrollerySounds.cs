@@ -30,6 +30,7 @@ public struct Sound
     public float distance;
     public int priority;
     public bool canBePlayedWithOtherSound;
+    public bool canBeInterupted;
     [Range(0,1)] public float chance;
     [Range(0,1)] public float volume;
 

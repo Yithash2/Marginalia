@@ -38,6 +38,10 @@ public class CameraController : MonoBehaviour
         {
             mousePos = InputManager.Instance.MousePos;
         }
+        else
+        {
+            mousePos = Camera.main.ViewportToScreenPoint(new Vector3(0.5f, 0.5f));
+        }
         
         var eventData = new PointerEventData(UIManager.Instance.eventSystem);
         eventData.position = mousePos;

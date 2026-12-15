@@ -27,6 +27,7 @@ MonoBehaviour:
     distance: 50
     priority: 3
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 0.542
     volume: 0.925
   death:
@@ -40,6 +41,7 @@ MonoBehaviour:
     distance: 50
     priority: 3
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 1
     volume: 0.742
   select:
@@ -56,6 +58,7 @@ MonoBehaviour:
     distance: 35.4
     priority: 1
     canBePlayedWithOtherSound: 1
+    canBeInterupted: 0
     chance: 1
     volume: 0.677
   goToSchool:
@@ -69,6 +72,7 @@ MonoBehaviour:
     distance: 50
     priority: 1
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 0.704
     volume: 0.73
   outOfSchool:
@@ -82,6 +86,7 @@ MonoBehaviour:
     distance: 50
     priority: 1
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 0.775
     volume: 0.804
   step:
@@ -90,6 +95,7 @@ MonoBehaviour:
     distance: 2
     priority: 1
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 1
     volume: 0
   work:
@@ -103,10 +109,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 6a0bcf6afefcb7042a54ae2dfdaf97b2, type: 3}
     - {fileID: 8300000, guid: bdf7124c961681d40ac9bc91687be789, type: 3}
     - {fileID: 8300000, guid: 205198338b1070c40810faafa92644dd, type: 3}
-    loops: 1
+    loops: 0
     distance: 10
     priority: 2
     canBePlayedWithOtherSound: 1
+    canBeInterupted: 0
     chance: 0.662
     volume: 0.171
   learning:
@@ -121,7 +128,8 @@ MonoBehaviour:
     distance: 20
     priority: 2
     canBePlayedWithOtherSound: 1
-    chance: 0.508
+    canBeInterupted: 0
+    chance: 0.295
     volume: 0.454
   stopWorking:
     clips:
@@ -134,6 +142,7 @@ MonoBehaviour:
     distance: 40
     priority: 1
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 1
     volume: 0.6
   sleepy:
@@ -148,6 +157,7 @@ MonoBehaviour:
     distance: 20
     priority: 1
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 0.746
     volume: 0.257
   eating:
@@ -161,6 +171,7 @@ MonoBehaviour:
     distance: 60
     priority: 1
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 0.3
     volume: 0.542
   tired:
@@ -180,6 +191,7 @@ MonoBehaviour:
     distance: 10
     priority: 1
     canBePlayedWithOtherSound: 1
+    canBeInterupted: 0
     chance: 0.533
     volume: 0.408
   famine:
@@ -193,5 +205,6 @@ MonoBehaviour:
     distance: 70
     priority: 4
     canBePlayedWithOtherSound: 0
+    canBeInterupted: 0
     chance: 1
     volume: 0.813

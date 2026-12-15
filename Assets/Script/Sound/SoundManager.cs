@@ -12,7 +12,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private int maxNumberOfSoundPlaying;
     private PriorityQueue<AudioSource> _queue;
 
-    [SerializeField] private float maxHearingDistance;
+    [SerializeField] private float minDistanceBetweenSounds;
 
     private void Awake()
     {
@@ -31,41 +31,83 @@ public class SoundManager : MonoBehaviour
         return s.priority;
     }
 
-    public bool PlaySound(AudioSource value)
+    public void PlaySound(AudioSource value)
     {
+        if (!CanPlaySound(value)) return;
+        
         if (_queue.Count >= maxNumberOfSoundPlaying)
         {
             int i = _queue.HasLowerPriority(priority(value));
             if (i == -1)
             {
-                return false;
+                return;
             }
             _queue.ReplaceAt(i,value);
-            return true;
-            
         }
         _queue.Add(value);
-        return true;
     }
 
-    public void DeleteSound(AudioSource player)
+    public void DeleteSound(AudioSource player, bool interupt = false)
     {
-        StartCoroutine(WaitBeforeRemoving(player));
+        StartCoroutine(WaitBeforeRemoving(player, interupt));
     }
 
-    private IEnumerator WaitBeforeRemoving(AudioSource player)
+    private IEnumerator WaitBeforeRemoving(AudioSource player, bool interupt)
     {
-
-        yield return new WaitForSeconds(Random.Range(0f, 0.3f));
+        if (!interupt)
+        {
+            if (!player.loop)
+                yield return new WaitUntil(() => !player.isPlaying);
+        }
+        player.Stop();
+        yield return new WaitForSeconds(Random.Range(0f, 0.2f));
         _queue.Delete(player);
     }
 
-    public bool CanPlaySound(float value)
+    public bool CanPlaySound(AudioSource source)
+    {
+        float value = priority(source);
+        
+        if (_queue.Count >= maxNumberOfSoundPlaying)
+        {
+            int i = _queue.HasLowerPriority(value);
+            if (i == -1)
+            {
+                return false;
+            }
+        }
+        
+        foreach (var players in _queue)
+        {
+            if(players.Obj == source)
+                continue;
+            
+            if (Vector2.Distance(players.Obj.transform.position, source.transform.position) < minDistanceBetweenSounds)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+    
+    public bool CanPlaySound(float value, Transform objTransform)
     {
         if (_queue.Count >= maxNumberOfSoundPlaying)
         {
             int i = _queue.HasLowerPriority(value);
             if (i == -1)
+            {
+                return false;
+            }
+        }
+        
+        foreach (var players in _queue)
+        {
+            if(objTransform == players.Obj.transform) 
+                continue;
+            
+            if (Vector2.Distance(players.Obj.transform.position, objTransform.position) < minDistanceBetweenSounds)
             {
                 return false;
             }

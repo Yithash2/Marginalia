@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a51573783f3240c6b5530b7f608aa91d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Placements.Garden
-  <Renderer>k__BackingField: {fileID: 0}
+  <Renderer>k__BackingField: {fileID: 1284665591280647162}
   placesOccuper: 0
   numberOfBuilderBuilding: 0
   <RessourcesNeeded>k__BackingField:

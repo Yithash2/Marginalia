@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ff44393f1b48fda4a71ee86874d458, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Librarby
-  <Renderer>k__BackingField: {fileID: 0}
+  <Renderer>k__BackingField: {fileID: 7679235729444090579}
   placesOccuper: 0
   numberOfBuilderBuilding: 0
   <RessourcesNeeded>k__BackingField:

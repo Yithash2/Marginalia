@@ -1,42 +1,22 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 
-public class PriorityQueue<T>
+public class PriorityQueue<T> : IEnumerable<Pairing<T>>
 {
     
     public PriorityQueue(Func<T, float> priority)
     {
-        queue = new List<Pairing>();
+        queue = new List<Pairing<T>>();
         _priority = priority;
     }
     
-    struct Pairing
-    {
-        public T Obj;
-        public float Value;
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj is Pairing ? (Pairing)obj : default);
-        }
-        
-        public bool Equals(Pairing other)
-        {
-            return other.Obj.Equals(Obj);
-        }
-
-        public override int GetHashCode()
-        {
-            return Obj.GetHashCode();
-        }
-    }
-    
-    private List<Pairing> queue;
+    private List<Pairing<T>> queue;
     private Func<T, float> _priority;
 
     public void Add(T value)
     {
-        var pair = new Pairing();
+        var pair = new Pairing<T>();
         pair.Obj = value;
         pair.Value = _priority(value);
         
@@ -80,7 +60,7 @@ public class PriorityQueue<T>
 
     public void ReplaceAt(int i, T value)
     {
-        var pair = new Pairing();
+        var pair = new Pairing<T>();
         pair.Obj = value;
         pair.Value = _priority(value);
         queue[i] = pair;
@@ -88,7 +68,7 @@ public class PriorityQueue<T>
 
     public void Delete(T value)
     {
-        var pair = new Pairing();
+        var pair = new Pairing<T>();
         pair.Obj = value;
         pair.Value = _priority(value);
         queue.Remove(pair);
@@ -97,4 +77,34 @@ public class PriorityQueue<T>
 
     public int Count => queue.Count;
 
+    public IEnumerator<Pairing<T>> GetEnumerator()
+    {
+        return queue.GetEnumerator();
+    }
+
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
+    }
+}
+
+public struct Pairing<T>
+{
+    public T Obj;
+    public float Value;
+
+    public override bool Equals(object obj)
+    {
+        return Equals(obj is Pairing<T> ? (Pairing<T>)obj : default);
+    }
+        
+    public bool Equals(Pairing<T> other)
+    {
+        return other.Obj.Equals(Obj);
+    }
+
+    public override int GetHashCode()
+    {
+        return Obj.GetHashCode();
+    }
 }

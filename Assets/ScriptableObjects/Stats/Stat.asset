@@ -24,4 +24,6 @@ MonoBehaviour:
   randomOfsrtWanderingDistance: {x: -1, y: 1.5}
   drolerySpeed: 5
   randomSpeedOffsetRange: {x: -2, y: 3}
-  randomSizeRange: {x: 0.5, y: 1.1}
+  droleryAccel: 2
+  randomAccelOffsetRange: {x: -0.5, y: 1}
+  randomSizeRange: {x: 0.4, y: 0.9}

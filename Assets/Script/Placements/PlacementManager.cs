@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Numerics;
 using Placements;
+using UnityEngine.EventSystems;
 using Quaternion = UnityEngine.Quaternion;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
@@ -20,6 +21,13 @@ using Vector3 = UnityEngine.Vector3;
         {
             if (!GameManager.Instance.IsBuilding) return;
             if (CurrentObjectInHand == null) return;
+            
+            var eventData = new PointerEventData(UIManager.Instance.eventSystem);
+            eventData.position = InputManager.Instance.MousePos;
+        
+            List<RaycastResult> results = new List<RaycastResult>();
+
+            UIManager.Instance.graphicRaycaster.Raycast(eventData, results);
 
             var center = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePos);
             center.z = 0;
@@ -42,8 +50,8 @@ using Vector3 = UnityEngine.Vector3;
                     
                     CurrentObjectInHand.CanBePlaced(true);
                     CurrentObjectInHand.transform.position = new Vector3(gridCoord.x, gridCoord.y);
-                    //print(GameManager.Instance.CanAddBuilding(CurrentObjectInHand));
-                    if (InputManager.Instance.LeftClick && GameManager.Instance.CanAddBuilding(CurrentObjectInHand))
+
+                    if (InputManager.Instance.LeftClick && GameManager.Instance.CanAddBuilding(CurrentObjectInHand) && results.Count == 0)
                     {
                         CurrentObjectInHand.CanBePlaced(false);
                         CurrentObjectInHand.Place(grid);

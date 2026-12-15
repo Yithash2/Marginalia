@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 631b02584de64ea8951cc11727883a1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Placements.Habitation
-  <Renderer>k__BackingField: {fileID: 0}
+  <Renderer>k__BackingField: {fileID: 802080618523316870}
   placesOccuper: 0
   numberOfBuilderBuilding: 0
   <RessourcesNeeded>k__BackingField:
